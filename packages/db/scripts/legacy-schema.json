@@ -1,0 +1,5166 @@
+{
+ "ACCHD": [
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCACNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACPRNT",
+   "type": "smallint",
+   "len": 5,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCACDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTACDEBT",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNACBALN",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "ACMST": [
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCAMDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCAMGSTN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCAMNTNN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCAMADDR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCAMCONT",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "ATTND": [
+  {
+   "name": "INEMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "DTATDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "DTATTIME",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "TIATTYPE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "BKLOG": [
+  {
+   "name": "INBKCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "DTBKDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCBKDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "CCDTL": [
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCCDNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "DTCDDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "MNCDCASH",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCDBANK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCDTOTL",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCDVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "CCLOG": [
+  {
+   "name": "INCLCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVCTYPE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCLCASH",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCLBANK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCLPCSH",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCLPBNK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCLDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTCLDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "CSTCN": [
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCCCACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCCDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCCOCSH",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCCCASH",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCCOBNK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCCBANK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCTRCN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCTMCN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCGJCN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTCCZFNZ",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "CUSTM": [
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCCSACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCSTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCSNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCSADDR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCSCONT",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNCSAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TICSTERM",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCSGSTN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCSNTNN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCSVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "DCHLN": [
+  {
+   "name": "INDCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCDCYREF",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCDCNMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTDCDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INPOCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDCVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "DELAY": [
+  {
+   "name": "INDLCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INDLDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "DEPTT": [
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCDPACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCDPDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "DITEM": [
+  {
+   "name": "INDICODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INDCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INITCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INDIQNTY",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNDIRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCDIDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDIVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EMLOG": [
+  {
+   "name": "INELCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INEMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTELSIIN",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTELSIOF",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TISGCODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TILTCODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EMPLY": [
+  {
+   "name": "INEMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCEMACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMFNAM",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMOJDS",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INETCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNEMSALR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNEMFSAL",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMALLW",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMNICD",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMADDR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMCONT",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCEMQLFC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTEMJOIN",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTEMRSGN",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTEMSIIN",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTEMSIOF",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMWKHR",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMALEV",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMCLEV",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMSLEV",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMSTLV",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EMSLB": [
+  {
+   "name": "DTEMDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "DTEMSIIN",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTEMSIOF",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INEMWKHR",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTEMOFFD",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EMTYP": [
+  {
+   "name": "INETCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCETTYPE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "ENTYP": [
+  {
+   "name": "INETCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCETNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EXCEL": [
+  {
+   "name": "INTRCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTTRDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTRAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTTRPOST",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EXCEP": [
+  {
+   "name": "INSJCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTSJENTD",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCSJDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNSJAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTSJPOST",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "EXCER": [
+  {
+   "name": "INSJCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTSJENTD",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCSJDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNSJAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTSJPOST",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "FATWA": [
+  {
+   "name": "INFTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "DTFTDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "NVFTDESC",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "NVFTWRTR",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "NVFTVRF1",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "NVFTVRF2",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "NVFTVRF3",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "NVFTINTR",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "GJRNL": [
+  {
+   "name": "INGJCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCGJNMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BIGJVNMB",
+   "type": "bigint",
+   "len": 19,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTGJDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCGJTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCGJDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNGJAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCGJMNTH",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INETCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCGJRTYP",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INGJREFR",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INGJVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "GLDGR": [
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "BTTBDEBT",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTBBALN",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "IITEM": [
+  {
+   "name": "INIICODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INICCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INITCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INIIQNTY",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNIIRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCIIDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INIIVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "INVCE": [
+  {
+   "name": "INICCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCICNMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTICDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNICGSTX",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNICAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INICVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "INVOR": [
+  {
+   "name": "INODCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTODDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCODINVC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTODINVC",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCODTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCODDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNODAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INODVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "INVTY": [
+  {
+   "name": "INIVCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INODCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INSPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTIVDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCIVINVC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTIVINVC",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCIVTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCIVDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INIVQNTY",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNIVRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INIVVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "ITEMS": [
+  {
+   "name": "INITCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCITTYPE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCITBRAN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCITSIZE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCITMATR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCITPROC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INITVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "JCARD": [
+  {
+   "name": "INJCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INMCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INICCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCJCCOMP",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCJCPSIZ",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCPQTY",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCJCSSIZ",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCSQTY",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCSBQT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJCCOLR",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJCSIDE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCIMPR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTJCDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTJCSDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTJCEDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJCMKR1",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJCMKR2",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCJCCSIZ",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCCAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCPAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCDAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCSAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCUAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCLAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCTAMT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNJCAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCJCREMK",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJCVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "JDLAY": [
+  {
+   "name": "INJDCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "DTJDDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDLCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INJCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "DTJDSDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTJDEDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCJDREMK",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJDVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "MACHN": [
+  {
+   "name": "INMCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCMCACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMCNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "MATRL": [
+  {
+   "name": "INMTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTMTDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMTNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMTBRAN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMTGRAM",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTHEIG",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTWIDT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKMK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGMK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTQNTY",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMTFACT",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKCS",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGCS",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKCR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGCR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "MORDR": [
+  {
+   "name": "INMTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTMTDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMTNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMTBRAN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMTGRAM",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTHEIG",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTWIDT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTQNTY",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKCP",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGCP",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKSP",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGSP",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKCAR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMTFACT",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKCS",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGCS",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKCR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGCR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTWTAX",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "MORDR1": [
+  {
+   "name": "INMTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTMTDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMTNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCMTBRAN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMTGRAM",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTHEIG",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTWIDT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKCP",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTPKMK",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTQNTY",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKCAR",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTWTAX",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIMTPTYP",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTMTPAID",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTMTPRFT",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNMTKGCP",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INMTFACT",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "PGDIP": [
+  {
+   "name": "INPDCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCPDACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPDNAME",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPDTYPE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPDBTCH",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNPDADUE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNPDAREC",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "PITEM": [
+  {
+   "name": "INPICODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INPOCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INITCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INPIQNTY",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNPIRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPIDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPIVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "PORDR": [
+  {
+   "name": "INPOCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCPOSACC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPONMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTPODATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPOADDR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNPOGSTX",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNPOAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTPODLVR",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INQTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPOVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "PRCBO": [
+  {
+   "name": "INPCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCPCDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "PRJOB": [
+  {
+   "name": "INPJCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCPJDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPJTYPE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPJCOMP",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPJBORD",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPJPSIZ",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPJCSIZ",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPJPRUP",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCPJSSIZ",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPJCOLR",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPJSIDE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNPJRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INPJVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "QITEM": [
+  {
+   "name": "INQICODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INQTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INITCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INQIQNTY",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNQIRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCQIDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INQIVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "QUOTN": [
+  {
+   "name": "INQTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCQTOREF",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTQTOREF",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCQTYREF",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTQTYREF",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNQTAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TICSTERM",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INQTVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "RSRCH": [
+  {
+   "name": "Type",
+   "type": "float",
+   "len": 53,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Date",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Service",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Department",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Account",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Cost Center",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DETAILS",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "CHQ / SLIP #",
+   "type": "float",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Amount",
+   "type": "float",
+   "len": 53,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "Running",
+   "type": "float",
+   "len": 53,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "F11",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "F12",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "F13",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "SPJNL": [
+  {
+   "name": "INSJCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "DTSJENTD",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNSJAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTSJDUED",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNSJPAID",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTSJPDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCSJINVC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCSJDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INJCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INSJVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "SPJNL1": [
+  {
+   "name": "INSJCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "DTSJENTD",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNSJAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTSJDUED",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNSJPAID",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTSJPDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCSJINVC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCSJDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INSJVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "STATS": [
+  {
+   "name": "INSTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCSTDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "SUPPL": [
+  {
+   "name": "INSPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCSPDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INSPQNTY",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INSPVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "sysdiagrams": [
+  {
+   "name": "name",
+   "type": "sysname",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "principal_id",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "diagram_id",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "version",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "definition",
+   "type": "varbinary",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "TITLE": [
+  {
+   "name": "INTLCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCTLDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "TITLE1": [
+  {
+   "name": "INTLCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCTLDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "TLIST": [
+  {
+   "name": "INTLCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCTLNAME",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "TRANS": [
+  {
+   "name": "INTRCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRNMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BITRVNMB",
+   "type": "bigint",
+   "len": 19,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTTRDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTRAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTRCBAL",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTRBBAL",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRINVC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRCHQD",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTRMNTH",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INTRVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "USERS": [
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCUSIDNT",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCUSNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCUSPSWD",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTUSLOGN",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INOBCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUSVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "USLOG": [
+  {
+   "name": "INULCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INOBCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INOPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "DTULTIME",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INULKEYV",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCULDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "USMOD": [
+  {
+   "name": "INUMCODE",
+   "type": "bigint",
+   "len": 19,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIYMCODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "USPRV": [
+  {
+   "name": "INUPCODE",
+   "type": "bigint",
+   "len": 19,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INUSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INOBCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCOPCODE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INUPVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "USTYP": [
+  {
+   "name": "INUTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCUTNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCUTMODL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "VCONT": [
+  {
+   "name": "INCOCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCOTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCONAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCODESG",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCCOCELL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "VCTMP": [
+  {
+   "name": "INTMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCTMNMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BITMVNMB",
+   "type": "bigint",
+   "len": 19,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTTMDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTMTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTMDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTMAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTMPAID",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTTMPDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INTMVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "VCTMP1": [
+  {
+   "name": "INTMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCTMNMBR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BITMVNMB",
+   "type": "bigint",
+   "len": 19,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTTMDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INDPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTMTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCTMDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTMAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNTMPAID",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTTMPDAT",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INTMVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "VCTYP": [
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCVTDESC",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVTACRN",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVTCNTR",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "VENDR": [
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCVNACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVNTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVNNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVNADDR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNVNAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIVNTERM",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNVNRATE",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "VENDR1": [
+  {
+   "name": "INVNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "VCVNACRN",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVNTITL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVNNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCVNADDR",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNVNAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIVNTERM",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INAMCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INVNVRSN",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "YFEAT": [
+  {
+   "name": "TIYFCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCYFNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCYFPNAM",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIYMCODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "BTYFMITM",
+   "type": "bit",
+   "len": 1,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIYFSORT",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "YMODL": [
+  {
+   "name": "TIYMCODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCYMNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIYMSORT",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "YOBJT": [
+  {
+   "name": "INOBCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCOBNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCOBDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCOBIURL",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIYMCODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIOBNODE",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCOBNDES",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "TIOBSORT",
+   "type": "tinyint",
+   "len": 3,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "YODES": [
+  {
+   "name": "INOPCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCOPNAME",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCOPDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  }
+ ],
+ "YOPRN": [
+  {
+   "name": "VCOPCODE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCOPDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  }
+ ],
+ "YPRVL": [
+  {
+   "name": "INOBCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCOPCODE",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  }
+ ],
+ "YSTTS": [
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": false
+  },
+  {
+   "name": "VCYSDESC",
+   "type": "varchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ],
+ "ZFNZF": [
+  {
+   "name": "INZNCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": false,
+   "identity": true
+  },
+  {
+   "name": "INVTCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "DTZNDATE",
+   "type": "datetime",
+   "len": 23,
+   "scale": 3,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INACCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INCCCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "VCZNDESC",
+   "type": "nvarchar",
+   "len": 0,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "MNZNAMNT",
+   "type": "money",
+   "len": 19,
+   "scale": 4,
+   "nullable": true,
+   "identity": false
+  },
+  {
+   "name": "INYSCODE",
+   "type": "int",
+   "len": 10,
+   "scale": 0,
+   "nullable": true,
+   "identity": false
+  }
+ ]
+}

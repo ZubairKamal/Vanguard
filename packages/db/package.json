@@ -16,7 +16,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "migrate": "tsx src/migrate.ts",
-    "db:setup": "node scripts/db-setup.mjs"
+    "db:setup": "node scripts/db-setup.mjs",
+    "db:roundtrip": "tsx scripts/migrate-roundtrip.ts"
   },
   "dependencies": {
     "dotenv": "^16.5.0",
@@ -31,3 +32,4 @@
     "vitest": "^3.2.4"
   }
 }
+
