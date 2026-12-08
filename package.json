@@ -1,0 +1,31 @@
+{
+  "name": "vanguard-erp",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm run build:packages && concurrently -n api,web -c blue,green \"pnpm --filter @vanguard/api dev\" \"pnpm --filter @vanguard/web dev\"",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @vanguard/web test:e2e",
+    "db:setup": "pnpm --filter @vanguard/db db:setup",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml,yaml}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.30.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.4.0",
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.8",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.1"
+  }
+}
