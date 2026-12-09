@@ -5,9 +5,12 @@ import { LoggerModule } from 'nestjs-pino';
 import { TerminusModule } from '@nestjs/terminus';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 
+import { AccountsModule } from './accounts/accounts.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { CompaniesModule } from './companies/companies.module';
+import { CustomersModule } from './customers/customers.module';
+import { VendorsModule } from './vendors/vendors.module';
 import { CommonModule } from './common/common.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { AuditInterceptor } from './common/interceptors/audit.interceptor';
@@ -34,6 +37,9 @@ import { UsersModule } from './users/users.module';
     AuthModule,
     CompaniesModule,
     UsersModule,
+    AccountsModule,
+    CustomersModule,
+    VendorsModule,
   ],
   controllers: [AppController, HealthController],
   providers: [

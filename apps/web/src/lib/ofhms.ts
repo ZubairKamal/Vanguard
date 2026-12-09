@@ -90,7 +90,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   dashboard: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
     { label: 'Sales', icon: 'shopping-cart' },
-    { label: 'Customers', icon: 'users' },
+    { label: 'Customers', icon: 'users', href: '/customers' },
     { label: 'Quotations', icon: 'file-text' },
     { label: 'Sales Orders', icon: 'clipboard-list' },
     { label: 'Invoices', icon: 'receipt' },
@@ -99,7 +99,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   ],
   sales: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
-    { label: 'Customers', icon: 'users' },
+    { label: 'Customers', icon: 'users', href: '/customers' },
     { label: 'Quotations', icon: 'file-text' },
     { label: 'Sales Orders', icon: 'clipboard-list' },
     { label: 'Invoices', icon: 'receipt' },
@@ -108,7 +108,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   ],
   purchase: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
-    { label: 'Vendors', icon: 'truck' },
+    { label: 'Vendors', icon: 'truck', href: '/vendors' },
     { label: 'Purchase Orders', icon: 'shopping-bag' },
     { label: 'Goods Received', icon: 'package-check' },
     { label: 'Purchase Invoices', icon: 'receipt' },
@@ -126,7 +126,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
     { label: 'Vouchers', icon: 'book-open' },
     { label: 'Journal', icon: 'notebook-pen' },
-    { label: 'Chart of Accounts', icon: 'list-tree' },
+    { label: 'Chart of Accounts', icon: 'list-tree', href: '/accounts' },
     { label: 'Banking', icon: 'landmark' },
     { label: 'Reports', icon: 'bar-chart-3', dividerBefore: true },
   ],

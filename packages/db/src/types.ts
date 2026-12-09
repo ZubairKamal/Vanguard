@@ -55,6 +55,54 @@ export interface OperationCodeTable {
   updated_at: Generated<Date>;
 }
 
+export interface AccountTable {
+  id: number; // legacy INACCODE — manual chart-of-accounts code, global PK
+  name: string | null;
+  parent_type: number | null; // legacy INACPRNT: nature group 1-7
+  description: string | null;
+  is_debit_nature: boolean | null;
+  balance: string | null; // numeric(19,4) -> node-pg returns string
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface CustomerTable {
+  id: Generated<number>;
+  acronym: string | null; // legacy VCVNACRN ('REC' customer / 'PAY' payee)
+  title: string | null;
+  name: string | null;
+  address: string | null;
+  contact: string | null;
+  balance: string | null; // numeric(19,4)
+  term_days: number | null;
+  gst_number: string | null;
+  ntn_number: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface VendorTable {
+  id: Generated<number>;
+  acronym: string | null;
+  title: string | null;
+  name: string | null;
+  address: string | null;
+  balance: string | null; // numeric(19,4)
+  term_days: number | null;
+  rate: string | null; // numeric(19,4)
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
 export interface UserTable {
   id: number;
   username: string | null;
@@ -131,6 +179,9 @@ export type ModuleRow = Selectable<ModuleTable>;
 export type ObjectRow = Selectable<ObjectTable>;
 export type OperationRow = Selectable<OperationTable>;
 export type OperationCodeRow = Selectable<OperationCodeTable>;
+export type AccountRow = Selectable<AccountTable>;
+export type CustomerRow = Selectable<CustomerTable>;
+export type VendorRow = Selectable<VendorTable>;
 export type UserRow = Selectable<UserTable>;
 export type UserPrivilegeRow = Selectable<UserPrivilegeTable>;
 export type UserModuleRow = Selectable<UserModuleTable>;
@@ -148,4 +199,7 @@ export interface Database {
   user_modules: UserModuleTable;
   user_logs: UserLogTable;
   auth_refresh_tokens: AuthRefreshTokenTable;
+  accounts: AccountTable;
+  customers: CustomerTable;
+  vendors: VendorTable;
 }
