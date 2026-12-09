@@ -17,6 +17,7 @@ import { PermissionsGuard } from './common/guards/permissions.guard';
 import { DatabaseModule } from './db/database.module';
 import { HealthController } from './health/health.controller';
 import { HealthService } from './health/health.service';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { HealthService } from './health/health.service';
     CommonModule,
     AuthModule,
     CompaniesModule,
+    UsersModule,
   ],
   controllers: [AppController, HealthController],
   providers: [
