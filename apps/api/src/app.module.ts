@@ -13,6 +13,9 @@ import { CustomersModule } from './customers/customers.module';
 import { JournalEntriesModule } from './journal-entries/journal-entries.module';
 import { LedgerModule } from './ledger/ledger.module';
 import { SpecialJournalsModule } from './special-journals/special-journals.module';
+import { ItemsModule } from './items/items.module';
+import { StockModule } from './stock/stock.module';
+import { SuppliesModule } from './supplies/supplies.module';
 import { VendorsModule } from './vendors/vendors.module';
 import { CommonModule } from './common/common.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
@@ -48,6 +51,9 @@ import { VouchersModule } from './vouchers/vouchers.module';
     JournalEntriesModule,
     SpecialJournalsModule,
     LedgerModule,
+    ItemsModule,
+    SuppliesModule,
+    StockModule,
   ],
   controllers: [AppController, HealthController],
   providers: [

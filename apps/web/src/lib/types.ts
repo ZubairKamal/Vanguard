@@ -210,3 +210,58 @@ export interface AccountingPeriod {
   created_at: string;
   updated_at: string;
 }
+
+// ---- inventory (items / supplies / stock) ----
+
+export interface ItemItem {
+  id: number;
+  type: string | null;
+  branch: string | null;
+  size: string | null;
+  material: string | null;
+  process: string | null;
+  quantity: number;
+  reorder_level: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SupplyItem {
+  id: number;
+  description: string | null;
+  quantity: number | null;
+  reorder_level: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StockMovement {
+  id: string; // bigint identity
+  company_id: number;
+  item_id: number | null;
+  supply_id: number | null;
+  direction: 'in' | 'out';
+  quantity: number;
+  movement_date: string;
+  reference_type: string | null;
+  reference_id: number | null;
+  notes: string | null;
+  status_id: number;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StockLevel {
+  kind: 'item' | 'supply';
+  id: number;
+  label: string | null;
+  on_hand: number;
+  reorder_level: number | null;
+}

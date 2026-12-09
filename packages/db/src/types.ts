@@ -195,6 +195,51 @@ export interface AccountingPeriodTable {
   updated_at: Generated<Date>;
 }
 
+export interface ItemTable {
+  id: number;
+  type: string | null;
+  branch: string | null;
+  size: string | null;
+  material: string | null;
+  process: string | null;
+  quantity: Generated<number>; // system-maintained via stock_movements only
+  reorder_level: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface SupplyTable {
+  id: number;
+  description: string | null;
+  quantity: number | null; // system-maintained via stock_movements only
+  reorder_level: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface StockMovementTable {
+  id: Generated<string>; // bigint identity -> string
+  company_id: number;
+  item_id: number | null;
+  supply_id: number | null;
+  direction: string; // 'in' | 'out'
+  quantity: number;
+  movement_date: Date;
+  reference_type: string | null;
+  reference_id: number | null;
+  notes: string | null;
+  status_id: number;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
 export interface VoucherTypeTable {
   id: number;
   company_id: number;
@@ -297,6 +342,9 @@ export type JournalEntryRow = Selectable<JournalEntryTable>;
 export type SpecialJournalRow = Selectable<SpecialJournalTable>;
 export type AccountBalanceRow = Selectable<AccountBalanceTable>;
 export type AccountingPeriodRow = Selectable<AccountingPeriodTable>;
+export type ItemRow = Selectable<ItemTable>;
+export type SupplyRow = Selectable<SupplyTable>;
+export type StockMovementRow = Selectable<StockMovementTable>;
 export type VoucherTypeRow = Selectable<VoucherTypeTable>;
 export type IdempotencyKeyRow = Selectable<IdempotencyKeyTable>;
 export type CustomerRow = Selectable<CustomerTable>;
@@ -328,4 +376,7 @@ export interface Database {
   account_balances: AccountBalanceTable;
   accounting_periods: AccountingPeriodTable;
   idempotency_keys: IdempotencyKeyTable;
+  items: ItemTable;
+  supplies: SupplyTable;
+  stock_movements: StockMovementTable;
 }

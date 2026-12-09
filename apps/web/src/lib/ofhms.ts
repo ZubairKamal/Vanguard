@@ -116,8 +116,10 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   ],
   inventory: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
-    { label: 'Items', icon: 'package' },
-    { label: 'Stock Levels', icon: 'boxes' },
+    { label: 'Items', icon: 'package', href: '/items' },
+    { label: 'Supplies', icon: 'boxes', href: '/supplies' },
+    { label: 'Stock Levels', icon: 'warehouse', href: '/stock' },
+    { label: 'Stock Movements', icon: 'arrow-left-right', href: '/stock-movements' },
     { label: 'Warehouses', icon: 'warehouse' },
     { label: 'Transfers', icon: 'arrow-left-right' },
     { label: 'Reports', icon: 'bar-chart-3', dividerBefore: true },

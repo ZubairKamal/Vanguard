@@ -43,7 +43,7 @@ export function formatAmount(value: string | null) {
   return `PKR ${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-interface MasterListProps<T extends { id: number }> {
+interface MasterListProps<T extends { id: number | string }> {
   title: string;
   description?: string;
   /** API base path, e.g. '/accounts' */
@@ -61,7 +61,7 @@ interface MasterListProps<T extends { id: number }> {
  * Shared server-paginated master list: search box (?q=), page/pageSize
  * controls and a TanStack Table. Used by accounts, customers and vendors.
  */
-export function MasterList<T extends { id: number }>({
+export function MasterList<T extends { id: number | string }>({
   title,
   description,
   endpoint,
