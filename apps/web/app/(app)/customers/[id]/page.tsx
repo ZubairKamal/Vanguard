@@ -1,7 +1,12 @@
 'use client';
 
 import { useParams } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
 
+import { apiFetch } from '@/lib/api';
+import type { CreditStatus } from '@/lib/types';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MasterForm, type MasterField } from '@/components/master/master-form';
 
 const FIELDS: MasterField[] = [
@@ -15,6 +20,12 @@ const FIELDS: MasterField[] = [
     label: 'Payment terms (days)',
     type: 'number',
     placeholder: 'e.g. 30',
+  },
+  {
+    name: 'credit_limit',
+    label: 'Credit limit',
+    type: 'decimal',
+    placeholder: 'Optional — warn when open receivables exceed it',
   },
   { name: 'gst_number', label: 'GST number', type: 'text' },
   { name: 'ntn_number', label: 'NTN number', type: 'text' },
@@ -41,14 +52,50 @@ export default function CustomerFormPage() {
   }
 
   return (
-    <MasterForm
-      mode={isNew ? 'create' : 'edit'}
-      entityLabel="customer"
-      basePath="/customers"
-      endpoint="/customers"
-      queryKey="customers"
-      fields={FIELDS}
-      recordId={recordId}
-    />
+    <div className="space-y-4">
+      <MasterForm
+        mode={isNew ? 'create' : 'edit'}
+        entityLabel="customer"
+        basePath="/customers"
+        endpoint="/customers"
+        queryKey="customers"
+        fields={FIELDS}
+        recordId={recordId}
+      />
+      {!isNew && <CreditStatusCard customerId={recordId!} />}
+    </div>
+  );
+}
+
+function CreditStatusCard({ customerId }: { customerId: number }) {
+  const { data } = useQuery({
+    queryKey: ['customer-credit', customerId],
+    queryFn: () => apiFetch<CreditStatus>(`/customers/${customerId}/credit-status`),
+  });
+  if (!data) return null;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Credit status</CardTitle>
+        <CardDescription>Open receivables against the credit limit.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center gap-6 text-sm">
+        <div>
+          <div className="text-xs text-muted-foreground">Credit limit</div>
+          <div className="font-mono">{data.credit_limit ?? '—'}</div>
+        </div>
+        <div>
+          <div className="text-xs text-muted-foreground">Open receivables</div>
+          <div className="font-mono">{data.open_receivables.toLocaleString()}</div>
+        </div>
+        <div>
+          <div className="text-xs text-muted-foreground">Available</div>
+          <div className="font-mono">{data.available?.toLocaleString() ?? '—'}</div>
+        </div>
+        {data.exceeds_limit && (
+          <Badge variant="destructive">Credit limit exceeded</Badge>
+        )}
+      </CardContent>
+    </Card>
   );
 }

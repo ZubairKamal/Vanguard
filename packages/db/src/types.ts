@@ -80,6 +80,7 @@ export interface CustomerTable {
   term_days: number | null;
   gst_number: string | null;
   ntn_number: string | null;
+  credit_limit: string | null;
   company_id: number;
   status_id: number | null;
   version: Generated<number>;
@@ -164,9 +165,24 @@ export interface SpecialJournalTable {
   description: string | null;
   voucher_type_id: number | null; // 11 payable, 12 receivable
   cost_center_id: number | null;
+  customer_id: number | null;
   company_id: number;
   job_card_id: number | null;
   status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface SpecialJournalPaymentTable {
+  id: Generated<number>;
+  special_journal_id: number;
+  company_id: number;
+  amount: string;
+  payment_account_id: number;
+  payment_date: Date;
+  description: string | null;
+  status_id: number;
   version: Generated<number>;
   created_at: Generated<Date>;
   updated_at: Generated<Date>;
@@ -565,6 +581,7 @@ export type AccountRow = Selectable<AccountTable>;
 export type VoucherRow = Selectable<VoucherTable>;
 export type JournalEntryRow = Selectable<JournalEntryTable>;
 export type SpecialJournalRow = Selectable<SpecialJournalTable>;
+export type SpecialJournalPaymentRow = Selectable<SpecialJournalPaymentTable>;
 export type AccountBalanceRow = Selectable<AccountBalanceTable>;
 export type AccountingPeriodRow = Selectable<AccountingPeriodTable>;
 export type ItemRow = Selectable<ItemTable>;
@@ -612,6 +629,7 @@ export interface Database {
   voucher_types: VoucherTypeTable;
   journal_entries: JournalEntryTable;
   special_journals: SpecialJournalTable;
+  special_journal_payments: SpecialJournalPaymentTable;
   account_balances: AccountBalanceTable;
   accounting_periods: AccountingPeriodTable;
   idempotency_keys: IdempotencyKeyTable;

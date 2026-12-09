@@ -66,6 +66,7 @@ export interface CustomerItem {
   term_days: number | null;
   gst_number: string | null;
   ntn_number: string | null;
+  credit_limit: string | null;
   company_id: number;
   status_id: number | null;
   version: number;
@@ -169,12 +170,68 @@ export interface SpecialJournalItem {
   description: string | null;
   voucher_type_id: number | null; // 11 payable, 12 receivable
   cost_center_id: number | null;
+  customer_id: number | null;
   company_id: number;
   job_card_id: number | null;
   status_id: number | null;
   version: number;
   created_at: string;
   updated_at: string;
+}
+
+export interface SpecialJournalPayment {
+  id: number;
+  special_journal_id: number;
+  company_id: number;
+  amount: string;
+  payment_account_id: number;
+  payment_date: string;
+  description: string | null;
+  status_id: number;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AgingParty {
+  party_id: number | null;
+  party_name: string | null;
+  current: string;
+  days_1_30: string;
+  days_31_60: string;
+  days_61_90: string;
+  days_90_plus: string;
+  total: string;
+}
+
+export interface AgingReport {
+  as_of: string;
+  voucher_type_id: number;
+  parties: AgingParty[];
+  totals: Omit<AgingParty, 'party_id' | 'party_name'>;
+}
+
+export interface OverdueRow {
+  id: number;
+  invoice_number: string | null;
+  description: string | null;
+  voucher_type_id: number;
+  entry_date: string;
+  due_date: string;
+  amount: string;
+  paid_amount: string | null;
+  outstanding: string;
+  party_id: number | null;
+  party_name: string | null;
+}
+
+export interface CreditStatus {
+  customer_id: number;
+  credit_limit: string | null;
+  open_receivables: number;
+  available: number | null;
+  exceeds_limit: boolean;
+  projected_total: number | null;
 }
 
 export interface TrialBalanceRow {

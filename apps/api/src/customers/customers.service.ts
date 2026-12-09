@@ -6,6 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DB } from '../db/database.module';
+import { sql } from 'kysely';
 import type { CustomerRow, Database } from '@vanguard/db';
 import type { Kysely } from 'kysely';
 import type { AuthPrincipal } from '../common/decorators';
@@ -38,6 +39,16 @@ function validateTermDays(value: unknown): number | null | undefined {
     throw new BadRequestException('term_days must be an integer between 0 and 3650');
   }
   return value as number;
+}
+
+function validateCreditLimit(value: unknown): string | null | undefined {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+  const n = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN;
+  if (!Number.isFinite(n) || n < 0) {
+    throw new BadRequestException('credit_limit must be a non-negative decimal');
+  }
+  return String(n);
 }
 
 function optionalText(value: unknown, field: string, max = 200): string | null | undefined {
@@ -87,6 +98,7 @@ export class CustomersService {
       gst_number: optionalText(input.gst_number, 'gst_number', 50) ?? null,
       ntn_number: optionalText(input.ntn_number, 'ntn_number', 50) ?? null,
       term_days: validateTermDays(input.term_days) ?? null,
+      credit_limit: validateCreditLimit(input.credit_limit) ?? null,
     };
 
     return this.db.transaction().execute(async (trx) => {
@@ -116,6 +128,8 @@ export class CustomersService {
     }
     const termDays = validateTermDays(patch.term_days);
     if (termDays !== undefined) clean.term_days = termDays;
+    const creditLimit = validateCreditLimit(patch.credit_limit);
+    if (creditLimit !== undefined) clean.credit_limit = creditLimit;
 
     return this.db.transaction().execute(async (trx) => {
       const before = await this.repo.findById(id, trx);
@@ -141,6 +155,32 @@ export class CustomersService {
       );
       return after;
     });
+  }
+
+  /** Open receivables vs credit limit for one customer. */
+  async creditStatus(companyId: number, id: number, amount?: number) {
+    const customer = await this.getForUser(companyId, id);
+    const open = await this.db
+      .selectFrom('special_journals')
+      .select(sql<string>`coalesce(sum(amount - coalesce(paid_amount, 0)), 0)`.as('open'))
+      .where('company_id', '=', companyId)
+      .where('voucher_type_id', '=', 12)
+      .where('status_id', '=', 90)
+      .where('customer_id', '=', id)
+      .executeTakeFirstOrThrow();
+    const openReceivables = Number(open.open ?? 0);
+    const limit = customer.credit_limit === null ? null : Number(customer.credit_limit);
+    const available = limit === null ? null : limit - openReceivables;
+    const projected = amount !== undefined && amount > 0 ? openReceivables + amount : null;
+    return {
+      customer_id: id,
+      credit_limit: customer.credit_limit,
+      open_receivables: openReceivables,
+      available,
+      exceeds_limit:
+        limit !== null && (openReceivables > limit || (projected !== null && projected > limit)),
+      projected_total: projected,
+    };
   }
 
   /** Soft discard — restores are done via PATCH status_id = 10. */

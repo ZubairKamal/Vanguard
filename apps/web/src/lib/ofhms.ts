@@ -130,6 +130,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
     { label: 'Vouchers', icon: 'book-open', href: '/vouchers' },
     { label: 'Journal', icon: 'notebook-pen', href: '/journal-entries' },
+    { label: 'Receivables', icon: 'hand-coins', href: '/receivables' },
     { label: 'Special Journals', icon: 'notebook-tabs', href: '/special-journals' },
     { label: 'Ledger', icon: 'scale', href: '/ledger' },
     { label: 'Chart of Accounts', icon: 'list-tree', href: '/accounts' },

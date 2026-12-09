@@ -15,6 +15,7 @@ export interface CustomerCreate {
   term_days?: number | null;
   gst_number?: string | null;
   ntn_number?: string | null;
+  credit_limit?: string | null;
 }
 
 export interface CustomerPatch {
@@ -26,6 +27,7 @@ export interface CustomerPatch {
   term_days?: number | null;
   gst_number?: string | null;
   ntn_number?: string | null;
+  credit_limit?: string | null;
   status_id?: number;
 }
 
@@ -89,6 +91,7 @@ export class CustomersRepository {
         term_days: input.term_days ?? null,
         gst_number: input.gst_number ?? null,
         ntn_number: input.ntn_number ?? null,
+        credit_limit: input.credit_limit ?? null,
         company_id: companyId,
         status_id: 10, // Entered
       })
@@ -114,6 +117,7 @@ export class CustomersRepository {
         ...(patch.term_days !== undefined ? { term_days: patch.term_days } : {}),
         ...(patch.gst_number !== undefined ? { gst_number: patch.gst_number } : {}),
         ...(patch.ntn_number !== undefined ? { ntn_number: patch.ntn_number } : {}),
+        ...(patch.credit_limit !== undefined ? { credit_limit: patch.credit_limit } : {}),
         ...(patch.status_id !== undefined ? { status_id: patch.status_id } : {}),
         version: sql`version + 1`,
         updated_at: new Date(),

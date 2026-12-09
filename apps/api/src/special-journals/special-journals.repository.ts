@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { sql, type Kysely, type Transaction } from 'kysely';
 import { DB } from '../db/database.module';
-import type { Database, SpecialJournalRow } from '@vanguard/db';
+import type { Database, SpecialJournalPaymentRow, SpecialJournalRow } from '@vanguard/db';
 import type { PaginationParams, Paginated } from '../common/pagination';
 
 type Executor = Kysely<Database> | Transaction<Database>;
@@ -10,6 +10,7 @@ export interface SpecialJournalCreate {
   company_id: number;
   voucher_type_id: number; // 11 payable, 12 receivable
   vendor_id?: number | null;
+  customer_id?: number | null;
   amount: string;
   entry_date: string;
   due_date?: string | null;
@@ -24,6 +25,7 @@ export interface SpecialJournalCreate {
 /** Fields editable while the entry is still a draft. */
 export interface SpecialJournalPatch {
   vendor_id?: number | null;
+  customer_id?: number | null;
   amount?: string;
   entry_date?: string;
   due_date?: string | null;
@@ -37,6 +39,7 @@ export interface SpecialJournalPatch {
 
 const EDITABLE = [
   'vendor_id',
+  'customer_id',
   'amount',
   'entry_date',
   'due_date',
@@ -150,6 +153,119 @@ export class SpecialJournalsRepository {
     const row = res.rows[0];
     if (!row) throw new Error('special_journal_post returned no row');
     return row;
+  }
+
+  /** special_journal_pay() — posts receipt/payment legs + payment row. */
+  async pay(
+    id: number,
+    amount: string,
+    accountId: number,
+    paymentDate: string,
+    description: string | null,
+    trx: Executor,
+  ): Promise<SpecialJournalPaymentRow> {
+    const res = await sql<SpecialJournalPaymentRow>`
+      select * from special_journal_pay(
+        ${id}, ${amount}::numeric, ${accountId}, ${paymentDate}::timestamptz, ${description})`.execute(trx);
+    const row = res.rows[0];
+    if (!row) throw new Error('special_journal_pay returned no row');
+    return row;
+  }
+
+  listPayments(specialJournalId: number, companyId: number): Promise<SpecialJournalPaymentRow[]> {
+    return this.db
+      .selectFrom('special_journal_payments')
+      .selectAll()
+      .where('special_journal_id', '=', specialJournalId)
+      .where('company_id', '=', companyId)
+      .orderBy('payment_date')
+      .execute() as Promise<SpecialJournalPaymentRow[]>;
+  }
+
+  findPayment(id: number, companyId: number, executor: Executor = this.db) {
+    return executor
+      .selectFrom('special_journal_payments')
+      .selectAll()
+      .where('id', '=', id)
+      .where('company_id', '=', companyId)
+      .executeTakeFirst() as Promise<SpecialJournalPaymentRow | undefined>;
+  }
+
+  /** special_journal_payment_reverse() — mirror legs, restores paid_amount. */
+  async reversePayment(id: number, trx: Executor): Promise<SpecialJournalPaymentRow> {
+    const res = await sql<SpecialJournalPaymentRow>`
+      select * from special_journal_payment_reverse(${id})`.execute(trx);
+    const row = res.rows[0];
+    if (!row) throw new Error('special_journal_payment_reverse returned no row');
+    return row;
+  }
+
+  /**
+   * Aging buckets per party for posted documents with an open balance.
+   * Outstanding = amount - paid_amount; reversed/discarded/draft excluded.
+   */
+  async aging(companyId: number, voucherTypeId: number, asOf: string) {
+    const isReceivable = voucherTypeId === 12;
+    const partyJoin = isReceivable
+      ? sql`left join customers cu on cu.id = sj.customer_id`
+      : sql`left join vendors ve on ve.id = sj.vendor_id`;
+    const partyName = isReceivable ? sql`cu.name` : sql`ve.name`;
+    return sql<{
+      party_id: number | null;
+      party_name: string | null;
+      current: string;
+      days_1_30: string;
+      days_31_60: string;
+      days_61_90: string;
+      days_90_plus: string;
+      total: string;
+    }>`
+      select coalesce(sj.customer_id, sj.vendor_id) as party_id,
+             ${partyName} as party_name,
+             coalesce(sum(case when sj.due_date is null or sj.due_date >= ${asOf}::date then sj.amount - coalesce(sj.paid_amount,0) else 0 end),0) as current,
+             coalesce(sum(case when sj.due_date < ${asOf}::date and sj.due_date >= (${asOf}::date - 30) then sj.amount - coalesce(sj.paid_amount,0) else 0 end),0) as days_1_30,
+             coalesce(sum(case when sj.due_date < (${asOf}::date - 30) and sj.due_date >= (${asOf}::date - 60) then sj.amount - coalesce(sj.paid_amount,0) else 0 end),0) as days_31_60,
+             coalesce(sum(case when sj.due_date < (${asOf}::date - 60) and sj.due_date >= (${asOf}::date - 90) then sj.amount - coalesce(sj.paid_amount,0) else 0 end),0) as days_61_90,
+             coalesce(sum(case when sj.due_date < (${asOf}::date - 90) then sj.amount - coalesce(sj.paid_amount,0) else 0 end),0) as days_90_plus,
+             coalesce(sum(sj.amount - coalesce(sj.paid_amount,0)),0) as total
+        from special_journals sj
+        ${partyJoin}
+       where sj.company_id = ${companyId}
+         and sj.voucher_type_id = ${voucherTypeId}
+         and sj.status_id = 90
+         and sj.amount - coalesce(sj.paid_amount,0) > 0
+       group by coalesce(sj.customer_id, sj.vendor_id), ${partyName}
+       order by total desc`.execute(this.db).then((r) => r.rows);
+  }
+
+  /** Posted docs past due with an open balance. */
+  async overdue(companyId: number, voucherTypeId: number | undefined) {
+    let q = this.db
+      .selectFrom('special_journals as sj')
+      .leftJoin('customers as cu', 'cu.id', 'sj.customer_id')
+      .leftJoin('vendors as ve', 've.id', 'sj.vendor_id')
+      .select([
+        'sj.id',
+        'sj.invoice_number',
+        'sj.description',
+        'sj.voucher_type_id',
+        'sj.entry_date',
+        'sj.due_date',
+        'sj.amount',
+        'sj.paid_amount',
+        sql<string>`sj.amount - coalesce(sj.paid_amount,0)`.as('outstanding'),
+        sql<number | null>`coalesce(sj.customer_id, sj.vendor_id)`.as('party_id'),
+        sql<string | null>`coalesce(cu.name, ve.name)`.as('party_name'),
+      ])
+      .where('sj.company_id', '=', companyId)
+      .where('sj.status_id', '=', 90)
+      .where('sj.due_date', 'is not', null)
+      .where('sj.due_date', '<', sql<Date>`now()`)
+      .where(sql<boolean>`sj.amount - coalesce(sj.paid_amount,0) > 0`);
+    if (voucherTypeId !== undefined) {
+      q = q.where('sj.voucher_type_id', '=', voucherTypeId);
+    }
+    return q.orderBy('sj.due_date').execute();
   }
 
   /** special_journal_reverse(id) — mirror legs, original -> Reversed. */

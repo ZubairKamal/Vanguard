@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -39,6 +40,20 @@ export class CustomersController {
   @RequirePermissions('masters', 'view')
   get(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: AuthUser) {
     return this.customers.getForUser(user.companyId, id);
+  }
+
+  @Get(':id/credit-status')
+  @RequirePermissions('masters', 'view')
+  creditStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Query('amount') amount: string | undefined,
+    @CurrentUser() user: AuthUser,
+  ) {
+    const n = amount === undefined ? undefined : Number(amount);
+    if (n !== undefined && (!Number.isFinite(n) || n < 0)) {
+      throw new BadRequestException('amount must be a non-negative number');
+    }
+    return this.customers.creditStatus(user.companyId, id, n);
   }
 
   @Post()

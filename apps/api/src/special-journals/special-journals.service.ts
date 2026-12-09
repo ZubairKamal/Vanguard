@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DB } from '../db/database.module';
-import type { Database, SpecialJournalRow } from '@vanguard/db';
+import type { Database, SpecialJournalPaymentRow, SpecialJournalRow } from '@vanguard/db';
 import type { Kysely } from 'kysely';
 import type { AuthPrincipal } from '../common/decorators';
 import type { PaginationParams } from '../common/pagination';
@@ -105,6 +105,14 @@ export class SpecialJournalsService {
         const after = await this.repo
           .createDraft({ ...input, company_id: principal.companyId, amount }, trx)
           .catch(mapDbError);
+        if (input.customer_id !== undefined && input.customer_id !== null) {
+          await trx
+            .updateTable('special_journals')
+            .set({ customer_id: input.customer_id })
+            .where('id', '=', after.id)
+            .execute();
+          (after as { customer_id?: number | null }).customer_id = input.customer_id;
+        }
         if (key) {
           await this.idem.record(principal.companyId, key, 'special_journal', after.id, trx);
         }
@@ -223,5 +231,140 @@ export class SpecialJournalsService {
   }
   discard(principal: AuthPrincipal, id: number) {
     return this.transition(principal, id, 'discard');
+  }
+
+  // ---------- receivables / payables: payments, aging, overdue -------------
+
+  listPayments(companyId: number, id: number) {
+    return this.getForUser(companyId, id).then(() =>
+      this.repo.listPayments(id, companyId),
+    );
+  }
+
+  /** Record a receipt (receivable) or payment (payable) against a posted doc. */
+  async payForUser(
+    principal: AuthPrincipal,
+    id: number,
+    input: { amount?: string | undefined; account_id?: number | undefined; payment_date?: string | undefined; description?: string | null },
+    key?: string,
+  ): Promise<SpecialJournalPaymentRow> {
+    if (key) {
+      const existing = await this.idem.find(principal.companyId, key);
+      if (existing) {
+        if (existing.entity_type !== 'special_journal_payment') {
+          throw new ConflictException('Idempotency key was used for a different entity');
+        }
+        const replay = await this.repo.findPayment(existing.entity_id, principal.companyId);
+        if (replay) return replay;
+      }
+    }
+    const before = await this.getForUser(principal.companyId, id);
+    if (before.status_id !== 90) {
+      throw new ConflictException('Payments can only be recorded on posted special journals');
+    }
+    if (!input.amount || !isPositiveDecimal(input.amount)) {
+      throw new BadRequestException('amount must be a positive decimal');
+    }
+    if (typeof input.account_id !== 'number' || input.account_id < 1) {
+      throw new BadRequestException('account_id is required');
+    }
+    if (!input.payment_date || Number.isNaN(Date.parse(input.payment_date))) {
+      throw new BadRequestException('payment_date is required (ISO date)');
+    }
+    try {
+      return await this.db.transaction().execute(async (trx) => {
+        const pay = await this.repo
+          .pay(
+            id,
+            String(input.amount),
+            input.account_id!,
+            input.payment_date!,
+            input.description ?? null,
+            trx,
+          )
+          .catch(mapDbError);
+        if (key) {
+          await this.idem.record(principal.companyId, key, 'special_journal_payment', pay.id, trx);
+        }
+        await this.audit.record(
+          {
+            userId: principal.id,
+            companyId: principal.companyId,
+            objectId: OBJECT_SPECIAL_JOURNALS,
+            operationId: OP_ADD,
+            entityKey: pay.id,
+            description: `Payment ${pay.id} (${pay.amount}) on special journal ${id} by ${principal.username}`,
+            after: pay,
+          },
+          trx,
+        );
+        return pay;
+      });
+    } catch (err) {
+      if (key && IdempotencyService.isKeyConflict(err)) {
+        const existing = await this.idem.find(principal.companyId, key);
+        if (existing) {
+          const replay = await this.repo.findPayment(existing.entity_id, principal.companyId);
+          if (replay) return replay;
+        }
+      }
+      throw err;
+    }
+  }
+
+  /** Reverse a payment: mirror journal legs and restore the open balance. */
+  async reversePaymentForUser(
+    principal: AuthPrincipal,
+    paymentId: number,
+  ): Promise<SpecialJournalPaymentRow> {
+    return this.db.transaction().execute(async (trx) => {
+      const before = await this.repo.findPayment(paymentId, principal.companyId, trx);
+      if (!before) throw new NotFoundException('Payment not found');
+      const sj = await this.repo.findById(before.special_journal_id, trx);
+      if (!sj || sj.company_id !== principal.companyId) {
+        throw new NotFoundException('Payment not found');
+      }
+      const after = await this.repo.reversePayment(paymentId, trx).catch(mapDbError);
+      await this.audit.record(
+        {
+          userId: principal.id,
+          companyId: principal.companyId,
+          objectId: OBJECT_SPECIAL_JOURNALS,
+          operationId: OP_REVERSE,
+          entityKey: paymentId,
+          description: `Payment ${paymentId} reversed by ${principal.username}`,
+          before,
+          after,
+        },
+        trx,
+      );
+      return after;
+    });
+  }
+
+  /** Aging buckets per party. voucher_type_id: 11 payables, 12 receivables. */
+  agingForUser(companyId: number, voucherTypeId: number, asOf?: string) {
+    if (voucherTypeId !== SPECIAL_JOURNAL_TYPES.PAYABLE && voucherTypeId !== SPECIAL_JOURNAL_TYPES.RECEIVABLE) {
+      throw new BadRequestException('voucher_type_id must be 11 (payable) or 12 (receivable)');
+    }
+    const date = asOf && !Number.isNaN(Date.parse(asOf)) ? asOf.slice(0, 10) : new Date().toISOString().slice(0, 10);
+    return this.repo.aging(companyId, voucherTypeId, date).then((rows) => {
+      const totals = rows.reduce(
+        (acc, r) => ({
+          current: acc.current + Number(r.current),
+          days_1_30: acc.days_1_30 + Number(r.days_1_30),
+          days_31_60: acc.days_31_60 + Number(r.days_31_60),
+          days_61_90: acc.days_61_90 + Number(r.days_61_90),
+          days_90_plus: acc.days_90_plus + Number(r.days_90_plus),
+          total: acc.total + Number(r.total),
+        }),
+        { current: 0, days_1_30: 0, days_31_60: 0, days_61_90: 0, days_90_plus: 0, total: 0 },
+      );
+      return { as_of: date, voucher_type_id: voucherTypeId, parties: rows, totals };
+    });
+  }
+
+  overdueForUser(companyId: number, voucherTypeId?: number) {
+    return this.repo.overdue(companyId, voucherTypeId);
   }
 }

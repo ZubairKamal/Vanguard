@@ -13,6 +13,7 @@ import {
   Cog,
   FileText,
   FileWarning,
+  HandCoins,
   IdCard,
   Landmark,
   LayoutDashboard,
@@ -83,6 +84,7 @@ export const ICONS: Record<string, LucideIcon> = {
   check: CheckCircle2,
   truck: Truck,
   user: UserRound,
+  'hand-coins': HandCoins,
   file: FileText,
   alert: FileWarning,
 };

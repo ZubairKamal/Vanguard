@@ -32,6 +32,7 @@ const customer: CustomerRow = {
   term_days: 30,
   gst_number: null,
   ntn_number: null,
+  credit_limit: null,
   company_id: 1,
   status_id: 10,
   version: 1,

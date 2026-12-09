@@ -27,6 +27,9 @@ export function mapDbError(err: unknown): never {
   if (code === 'VGR05') {
     throw new ConflictException('Invalid document status transition');
   }
+  if (code === 'VGR06') {
+    throw new ConflictException('Document has payments — reverse the payments first');
+  }
   if (code === '23505') {
     throw new ConflictException('Duplicate record');
   }

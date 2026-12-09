@@ -3,20 +3,38 @@
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
+import { CreditCard } from 'lucide-react';
 import { ArrowLeft, Save } from 'lucide-react';
 
 import { apiFetch, ApiError } from '@/lib/api';
-import type { SpecialJournalItem } from '@/lib/types';
+import type { SpecialJournalItem, SpecialJournalPayment } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { FormField } from '@/components/form-field';
 import {
   Select,
@@ -253,7 +271,144 @@ function SpecialJournalDetail({ id }: { id: number }) {
           )}
         </CardContent>
       </Card>
+      {sj.status_id === 90 && (
+        <PaymentsCard journalId={sj.id} />
+      )}
     </div>
+  );
+}
+
+function PaymentsCard({ journalId }: { journalId: number }) {
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [amount, setAmount] = useState('');
+  const [accountId, setAccountId] = useState('');
+  const [payDate, setPayDate] = useState(new Date().toISOString().slice(0, 10));
+
+  const payments = useQuery({
+    queryKey: ['special-journal-payments', journalId],
+    queryFn: () => apiFetch<SpecialJournalPayment[]>(`/special-journals/${journalId}/payments`),
+  });
+
+  const refresh = () => {
+    void queryClient.invalidateQueries({ queryKey: ['special-journal-payments', journalId] });
+    void queryClient.invalidateQueries({ queryKey: ['special-journals'] });
+  };
+
+  const pay = useMutation({
+    mutationFn: () =>
+      apiFetch<SpecialJournalPayment>(`/special-journals/${journalId}/payments`, {
+        method: 'POST',
+        body: {
+          amount,
+          account_id: Number(accountId),
+          payment_date: payDate,
+          idempotency_key: crypto.randomUUID(),
+        },
+      }),
+    onSuccess: () => {
+      toast.success('Payment recorded');
+      setOpen(false);
+      setAmount('');
+      setAccountId('');
+      refresh();
+    },
+    onError: (e) => toast.error(e instanceof ApiError ? e.message : 'Payment failed'),
+  });
+
+  const reverse = useMutation({
+    mutationFn: (paymentId: number) =>
+      apiFetch(`/special-journals/payments/${paymentId}/reverse`, { method: 'POST' }),
+    onSuccess: () => {
+      toast.success('Payment reversed');
+      refresh();
+    },
+    onError: (e) => toast.error(e instanceof ApiError ? e.message : 'Reversal failed'),
+  });
+
+  const rows = payments.data ?? [];
+
+  return (
+    <Card>
+      <CardHeader className="flex-row items-center justify-between space-y-0">
+        <div>
+          <CardTitle className="text-base">Payments</CardTitle>
+          <CardDescription>Receipts/payments settle the open balance.</CardDescription>
+        </div>
+        <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
+          <CreditCard className="mr-1 h-4 w-4" /> Record payment
+        </Button>
+      </CardHeader>
+      <CardContent className="p-0">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Date</TableHead>
+              <TableHead>Account</TableHead>
+              <TableHead>Description</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.length === 0 && (
+              <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">No payments yet</TableCell></TableRow>
+            )}
+            {rows.map((p) => (
+              <TableRow key={p.id}>
+                <TableCell>{new Date(p.payment_date).toLocaleDateString('en-GB')}</TableCell>
+                <TableCell className="font-mono">#{p.payment_account_id}</TableCell>
+                <TableCell className="max-w-48 truncate">{p.description ?? '—'}</TableCell>
+                <TableCell className="text-right font-mono">{formatAmount(p.amount)}</TableCell>
+                <TableCell><DocStatusBadge statusId={p.status_id} /></TableCell>
+                <TableCell className="text-right">
+                  {p.status_id === 90 && (
+                    <Button size="sm" variant="ghost" disabled={reverse.isPending}
+                      onClick={() => reverse.mutate(p.id)}>
+                      Reverse
+                    </Button>
+                  )}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Record payment</DialogTitle>
+            <DialogDescription>
+              Posts cash/bank legs against the receivable/payable control account.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="pay-amount">Amount</Label>
+              <Input id="pay-amount" inputMode="decimal" value={amount}
+                onChange={(e) => setAmount(e.target.value)} placeholder="0.00" />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Paid from / to account</Label>
+              <AccountSelect value={accountId} onChange={setAccountId} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="pay-date">Payment date</Label>
+              <Input id="pay-date" type="date" value={payDate}
+                onChange={(e) => setPayDate(e.target.value)} />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button disabled={!amount || !accountId || pay.isPending} onClick={() => pay.mutate()}>
+              Record
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </Card>
   );
 }
 

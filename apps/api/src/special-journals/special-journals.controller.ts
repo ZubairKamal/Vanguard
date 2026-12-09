@@ -54,6 +54,33 @@ export class SpecialJournalsController {
     });
   }
 
+  @Get('aging')
+  @RequirePermissions('accounts', 'view')
+  aging(
+    @CurrentUser() user: AuthUser,
+    @Query('voucher_type_id') voucherTypeId?: string,
+    @Query('as_of') asOf?: string,
+  ) {
+    const vt = Number(voucherTypeId);
+    if (!Number.isInteger(vt)) {
+      throw new BadRequestException('voucher_type_id is required (11 payable, 12 receivable)');
+    }
+    return this.journals.agingForUser(user.companyId, vt, asOf);
+  }
+
+  @Get('overdue')
+  @RequirePermissions('accounts', 'view')
+  overdue(
+    @CurrentUser() user: AuthUser,
+    @Query('voucher_type_id') voucherTypeId?: string,
+  ) {
+    const vt = voucherTypeId === undefined ? undefined : Number(voucherTypeId);
+    if (vt !== undefined && !Number.isInteger(vt)) {
+      throw new BadRequestException('voucher_type_id must be an integer');
+    }
+    return this.journals.overdueForUser(user.companyId, vt);
+  }
+
   @Get(':id')
   @RequirePermissions('accounts', 'view')
   get(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: AuthUser) {
@@ -108,5 +135,49 @@ export class SpecialJournalsController {
   @AuditMeta(OBJECT_SPECIAL_JOURNALS, 5)
   discard(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: AuthUser) {
     return this.journals.discard(user, id);
+  }
+
+  // ---------- receivables / payables ---------------------------------------
+
+  @Get(':id/payments')
+  @RequirePermissions('accounts', 'view')
+  payments(@Param('id', ParseIntPipe) id: number, @CurrentUser() user: AuthUser) {
+    return this.journals.listPayments(user.companyId, id);
+  }
+
+  @Post(':id/payments')
+  @RequirePermissions('accounts', 'add')
+  @AuditMeta(OBJECT_SPECIAL_JOURNALS, 2)
+  pay(
+    @Param('id', ParseIntPipe) id: number,
+    @Body()
+    body: {
+      amount?: string;
+      account_id?: number;
+      payment_date?: string;
+      description?: string | null;
+      idempotency_key?: string;
+    },
+    @Headers('idempotency-key') headerKey: string | undefined,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.journals.payForUser(
+      user,
+      id,
+      {
+        amount: body?.amount,
+        account_id: body?.account_id,
+        payment_date: body?.payment_date,
+        description: body?.description ?? null,
+      },
+      idempotencyKey(headerKey, body),
+    );
+  }
+
+  @Post('payments/:paymentId/reverse')
+  @RequirePermissions('accounts', 'reverse')
+  @AuditMeta(OBJECT_SPECIAL_JOURNALS, 8)
+  reversePayment(@Param('paymentId', ParseIntPipe) paymentId: number, @CurrentUser() user: AuthUser) {
+    return this.journals.reversePaymentForUser(user, paymentId);
   }
 }
