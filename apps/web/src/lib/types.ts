@@ -475,3 +475,137 @@ export interface AppNotification {
   read_at: string | null;
   created_at: string;
 }
+
+export interface DepartmentItem {
+  id: number;
+  acronym: string | null;
+  name: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface EmployeeTypeItem {
+  id: number;
+  name: string | null;
+  created_at: string;
+}
+
+export interface EmployeeItem {
+  id: number;
+  acronym: string | null;
+  title: string | null;
+  name: string | null;
+  father_name: string | null;
+  designation_id: number | null;
+  ojds: string | null;
+  employee_type_id: number | null;
+  department_id: number | null;
+  monthly_salary: string | null;
+  overtime_factor: string | null;
+  allowance: number | null;
+  nic_number: string | null;
+  address: string | null;
+  contact: string | null;
+  qualification: string | null;
+  join_date: string | null;
+  resign_date: string | null;
+  default_shift_in: string | null;
+  default_shift_out: string | null;
+  weekly_hours: number | null;
+  annual_leave_balance: number | null;
+  casual_leave_balance: number | null;
+  sick_leave_balance: number | null;
+  total_leave_balance: number | null;
+  department_name?: string | null;
+  employee_type_name?: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ShiftSlabItem {
+  slab_date: string;
+  shift_in: string | null;
+  shift_out: string | null;
+  weekly_hours: number | null;
+  is_off_day: boolean | null;
+  company_id: number;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AttendanceItem {
+  employee_id: number;
+  attendance_date: string;
+  punch_time: string;
+  punch_type: number | null;
+  employee_name?: string | null;
+  employee_acronym?: string | null;
+  company_id: number;
+  version: number;
+  created_at: string;
+}
+
+export interface EmployeeLoanItem {
+  id: number;
+  employee_id: number;
+  employee_name?: string | null;
+  employee_acronym?: string | null;
+  principal: string;
+  installment_amount: string;
+  total_installments: number;
+  paid_installments: number;
+  remaining: string;
+  loan_date: string;
+  description: string | null;
+  company_id: number;
+  status_id: number;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PayrollRunItem {
+  id: number;
+  company_id: number;
+  period_month: string;
+  period_start: string;
+  period_end: string;
+  status_id: number;
+  payment_account_id: number | null;
+  pay_date: string | null;
+  total_gross: string;
+  total_net: string;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PayrollEntryItem {
+  id: number;
+  payroll_run_id: number;
+  employee_id: number;
+  employee_name?: string | null;
+  employee_acronym?: string | null;
+  basic: string;
+  allowance: string;
+  overtime_minutes: number;
+  overtime_pay: string;
+  gross: string;
+  net: string;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PayrollDetail {
+  run: PayrollRunItem;
+  entries: PayrollEntryItem[];
+  account_name: string | null;
+}

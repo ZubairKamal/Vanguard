@@ -31,6 +31,10 @@ export interface MasterField {
   type: 'text' | 'textarea' | 'number' | 'decimal' | 'select';
   required?: boolean;
   options?: { value: string; label: string }[];
+  /** Select only: load options from a GET endpoint returning rows with
+   *  `id` + `name` (or `description`), e.g. '/departments?pageSize=500'.
+   *  Paginated envelopes ({ data: [...] }) are unwrapped automatically. */
+  optionsEndpoint?: string;
   /** Select only: prepend a "—" option that submits null. */
   nullable?: boolean;
   /** Select only: submit Number(value) instead of the raw string. */
@@ -95,6 +99,33 @@ export function MasterForm({
       ]),
     ),
   );
+
+  const { data: dynamicOptions } = useQuery({
+    queryKey: ['field-options', endpoint, fields.map((f) => f.optionsEndpoint).join(',')],
+    queryFn: async () => {
+      const out = new Map<string, { value: string; label: string }[]>();
+      for (const f of fields) {
+        if (!f.optionsEndpoint) continue;
+        const res = (await apiFetch<unknown>(f.optionsEndpoint)) as
+          | Record<string, unknown>[]
+          | { data?: Record<string, unknown>[] };
+        const rows = Array.isArray(res) ? res : (res.data ?? []);
+        out.set(
+          f.optionsEndpoint,
+          rows.map((r) => ({
+            value: String(r.id),
+            label: String(r.name ?? r.description ?? r.acronym ?? r.id),
+          })),
+        );
+      }
+      return out;
+    },
+    enabled: fields.some((f) => f.optionsEndpoint),
+    staleTime: 60_000,
+  });
+
+  const fieldOptions = (f: MasterField) =>
+    f.optionsEndpoint ? (dynamicOptions?.get(f.optionsEndpoint) ?? []) : (f.options ?? []);
 
   const initialValues: MasterFormValues | undefined =
     mode === 'edit' && record
@@ -188,7 +219,7 @@ export function MasterForm({
                 {f.nullable && (
                   <SelectItem value={NULL_OPTION}>—</SelectItem>
                 )}
-                {f.options?.map((o) => (
+                {fieldOptions(f).map((o) => (
                   <SelectItem key={o.value} value={o.value}>
                     {o.label}
                   </SelectItem>

@@ -571,6 +571,127 @@ export interface NotificationTable {
   created_at: Generated<Date>;
 }
 
+export interface DepartmentTable {
+  id: number;
+  acronym: string | null;
+  name: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface EmployeeTypeTable {
+  id: number;
+  name: string | null;
+  created_at: Generated<Date>;
+}
+
+export interface EmployeeTable {
+  id: Generated<number>;
+  acronym: string | null;
+  title: string | null;
+  name: string | null;
+  father_name: string | null;
+  designation_id: number | null;
+  ojds: string | null;
+  employee_type_id: number | null;
+  department_id: number | null;
+  monthly_salary: string | null;
+  overtime_factor: string | null;
+  allowance: number | null;
+  nic_number: string | null;
+  address: string | null;
+  contact: string | null;
+  qualification: string | null;
+  join_date: Date | null;
+  resign_date: Date | null;
+  default_shift_in: Date | null;
+  default_shift_out: Date | null;
+  weekly_hours: number | null;
+  annual_leave_balance: number | null;
+  casual_leave_balance: number | null;
+  sick_leave_balance: number | null;
+  total_leave_balance: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface ShiftSlabTable {
+  slab_date: Date;
+  shift_in: Date | null;
+  shift_out: Date | null;
+  weekly_hours: number | null;
+  is_off_day: boolean | null;
+  company_id: number;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface AttendanceTable {
+  employee_id: number;
+  attendance_date: Date;
+  punch_time: Date;
+  punch_type: number | null;
+  company_id: number;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+}
+
+export interface EmployeeLoanTable {
+  id: Generated<number>;
+  employee_id: number;
+  company_id: number;
+  principal: string;
+  installment_amount: string;
+  total_installments: number;
+  paid_installments: Generated<number>;
+  remaining: string;
+  loan_date: Date;
+  description: string | null;
+  status_id: Generated<number>;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface PayrollRunTable {
+  id: Generated<number>;
+  company_id: number;
+  period_month: Date;
+  period_start: Date;
+  period_end: Date;
+  status_id: number;
+  payment_account_id: number | null;
+  pay_date: Date | null;
+  total_gross: string;
+  total_net: string;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface PayrollEntryTable {
+  id: Generated<number>;
+  payroll_run_id: number;
+  employee_id: number;
+  company_id: number;
+  basic: string;
+  allowance: string;
+  overtime_minutes: Generated<number>;
+  overtime_pay: string;
+  gross: string;
+  net: string;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
 // Row shapes as returned by SELECTs (Generated columns resolved to plain types).
 export type CompanyRow = Selectable<CompanyTable>;
 export type ModuleRow = Selectable<ModuleTable>;
@@ -610,6 +731,14 @@ export type AuthRefreshTokenRow = Selectable<AuthRefreshTokenTable>;
 export type DelayReasonRow = Selectable<DelayReasonTable>;
 export type JobDelayRow = Selectable<JobDelayTable>;
 export type NotificationRow = Selectable<NotificationTable>;
+export type DepartmentRow = Selectable<DepartmentTable>;
+export type EmployeeTypeRow = Selectable<EmployeeTypeTable>;
+export type EmployeeRow = Selectable<EmployeeTable>;
+export type ShiftSlabRow = Selectable<ShiftSlabTable>;
+export type AttendanceRow = Selectable<AttendanceTable>;
+export type EmployeeLoanRow = Selectable<EmployeeLoanTable>;
+export type PayrollRunRow = Selectable<PayrollRunTable>;
+export type PayrollEntryRow = Selectable<PayrollEntryTable>;
 
 export interface Database {
   companies: CompanyTable;
@@ -650,4 +779,12 @@ export interface Database {
   delay_reasons: DelayReasonTable;
   job_delays: JobDelayTable;
   notifications: NotificationTable;
+  departments: DepartmentTable;
+  employee_types: EmployeeTypeTable;
+  employees: EmployeeTable;
+  shift_slabs: ShiftSlabTable;
+  attendance: AttendanceTable;
+  employee_loans: EmployeeLoanTable;
+  payroll_runs: PayrollRunTable;
+  payroll_entries: PayrollEntryTable;
 }

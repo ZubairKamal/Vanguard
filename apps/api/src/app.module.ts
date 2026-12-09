@@ -31,6 +31,12 @@ import { UsersModule } from './users/users.module';
 import { VouchersModule } from './vouchers/vouchers.module';
 import { JobBoardModule } from './job-board/job-board.module';
 import { AlertsModule } from './alerts/alerts.module';
+import { DepartmentsModule } from './departments/departments.module';
+import { EmployeesModule } from './employees/employees.module';
+import { ShiftSlabsModule } from './shift-slabs/shift-slabs.module';
+import { AttendanceModule } from './attendance/attendance.module';
+import { LoansModule } from './loans/loans.module';
+import { PayrollModule } from './payroll/payroll.module';
 
 @Module({
   imports: [
@@ -60,6 +66,12 @@ import { AlertsModule } from './alerts/alerts.module';
     SalesModule,
     JobBoardModule,
     AlertsModule,
+    DepartmentsModule,
+    EmployeesModule,
+    ShiftSlabsModule,
+    AttendanceModule,
+    LoansModule,
+    PayrollModule,
   ],
   controllers: [AppController, HealthController],
   providers: [
