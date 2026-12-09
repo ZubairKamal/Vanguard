@@ -265,3 +265,102 @@ export interface StockLevel {
   on_hand: number;
   reorder_level: number | null;
 }
+
+// ---- sales pipeline ----
+
+export interface PipelineLine {
+  id: number;
+  item_id: number;
+  quantity: number | null;
+  rate: string | null; // numeric -> string
+  description: string | null;
+}
+
+export interface Quotation {
+  id: number;
+  customer_id: number;
+  customer_reference: string | null;
+  customer_reference_date: string | null;
+  quotation_reference: string | null;
+  quotation_reference_date: string | null;
+  amount: string | null;
+  payment_term_days: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+  items?: PipelineLine[];
+}
+
+export interface SalesOrder {
+  id: number;
+  customer_id: number;
+  customer_account: string | null;
+  number: string | null;
+  order_date: string | null;
+  address: string | null;
+  amount: string | null;
+  delivery_date: string | null;
+  quotation_id: number;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+  items?: PipelineLine[];
+  job_card_id?: number | null;
+}
+
+export interface JobCard {
+  id: number;
+  machine_id: number;
+  vendor_id: number;
+  print_job_id: number;
+  sales_order_id: number | null;
+  press_size: string | null;
+  bulk_quantity: string | null;
+  colors: number | null;
+  sides: number | null;
+  impressions: string | null;
+  rate: string | null;
+  total_amount: string | null;
+  job_date: string | null;
+  remarks: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DeliveryChallan {
+  id: number;
+  number: string | null;
+  challan_reference: string | null;
+  challan_date: string | null;
+  customer_id: number;
+  sales_order_id: number;
+  job_card_id: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+  items?: PipelineLine[];
+}
+
+export interface Invoice {
+  id: number;
+  customer_id: number;
+  number: string | null;
+  invoice_date: string | null;
+  amount: string | null;
+  delivery_challan_id: number;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+  items?: PipelineLine[];
+}

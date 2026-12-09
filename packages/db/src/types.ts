@@ -330,6 +330,194 @@ export interface AuthRefreshTokenTable {
   updated_at: Generated<Date>;
 }
 
+// ---- sales pipeline (migration 0012) ----------------------------------------
+
+export interface QuotationTable {
+  id: Generated<number>;
+  customer_id: number;
+  customer_reference: string | null;
+  customer_reference_date: Date | null;
+  quotation_reference: string | null;
+  quotation_reference_date: Date | null;
+  amount: string | null;
+  payment_term_days: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface QuotationItemTable {
+  id: Generated<number>;
+  quotation_id: number;
+  item_id: number;
+  quantity: number | null;
+  rate: string | null;
+  description: string | null;
+  version: Generated<number>;
+  company_id: number;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface SalesOrderTable {
+  id: Generated<number>;
+  customer_id: number;
+  customer_account: string | null;
+  number: string | null;
+  order_date: Date | null;
+  address: string | null;
+  gst_amount: string | null;
+  amount: string | null;
+  delivery_date: Date | null;
+  quotation_id: number;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface SalesOrderItemTable {
+  id: Generated<number>;
+  sales_order_id: number;
+  item_id: number;
+  quantity: number | null;
+  rate: string | null;
+  description: string | null;
+  version: Generated<number>;
+  company_id: number;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface PrintJobTable {
+  id: Generated<number>;
+  description: string | null;
+  job_type: string | null;
+  vendor_id: number | null;
+  company: string | null;
+  board_size: string | null;
+  press_size: string | null;
+  cut_size: string | null;
+  press_uploads: number | null;
+  sheet_size: string | null;
+  colors: number | null;
+  sides: number | null;
+  rate: string | null;
+  status_id: number | null;
+  version: Generated<number>;
+  company_id: number;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface JobCardTable {
+  id: Generated<number>;
+  machine_id: number;
+  vendor_id: number;
+  invoice_id: number | null;
+  company: string | null;
+  print_job_id: number;
+  press_size: string | null;
+  press_quantity: string | null;
+  cut_size: string | null;
+  cut_quantity: string | null;
+  bulk_quantity: string | null;
+  colors: number | null;
+  sides: number | null;
+  impressions: string | null;
+  rate: string | null;
+  job_date: Date | null;
+  start_date: Date | null;
+  end_date: Date | null;
+  makeready_1: number | null;
+  makeready_2: number | null;
+  customer_size: string | null;
+  component_c_amount: string | null;
+  component_p_amount: string | null;
+  component_d_amount: string | null;
+  component_s_amount: string | null;
+  component_u_amount: string | null;
+  component_l_amount: string | null;
+  component_t_amount: string | null;
+  total_amount: string | null;
+  remarks: string | null;
+  sales_order_id: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface DeliveryChallanTable {
+  id: Generated<number>;
+  challan_reference: string | null;
+  number: string | null;
+  challan_date: Date | null;
+  customer_id: number;
+  sales_order_id: number;
+  job_card_id: number | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface DeliveryChallanItemTable {
+  id: Generated<number>;
+  delivery_challan_id: number;
+  item_id: number;
+  quantity: number | null;
+  rate: string | null;
+  description: string | null;
+  version: Generated<number>;
+  company_id: number;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface InvoiceTable {
+  id: Generated<number>;
+  customer_id: number;
+  number: string | null;
+  invoice_date: Date | null;
+  gst_amount: string | null;
+  amount: string | null;
+  delivery_challan_id: number;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface InvoiceItemTable {
+  id: Generated<number>;
+  invoice_id: number;
+  item_id: number;
+  quantity: number | null;
+  rate: string | null;
+  description: string | null;
+  version: Generated<number>;
+  company_id: number;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface MachineTable {
+  id: number;
+  acronym: string | null;
+  name: string | null;
+  company_id: number;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
 // Row shapes as returned by SELECTs (Generated columns resolved to plain types).
 export type CompanyRow = Selectable<CompanyTable>;
 export type ModuleRow = Selectable<ModuleTable>;
@@ -345,6 +533,17 @@ export type AccountingPeriodRow = Selectable<AccountingPeriodTable>;
 export type ItemRow = Selectable<ItemTable>;
 export type SupplyRow = Selectable<SupplyTable>;
 export type StockMovementRow = Selectable<StockMovementTable>;
+export type QuotationRow = Selectable<QuotationTable>;
+export type QuotationItemRow = Selectable<QuotationItemTable>;
+export type SalesOrderRow = Selectable<SalesOrderTable>;
+export type SalesOrderItemRow = Selectable<SalesOrderItemTable>;
+export type PrintJobRow = Selectable<PrintJobTable>;
+export type JobCardRow = Selectable<JobCardTable>;
+export type DeliveryChallanRow = Selectable<DeliveryChallanTable>;
+export type DeliveryChallanItemRow = Selectable<DeliveryChallanItemTable>;
+export type InvoiceRow = Selectable<InvoiceTable>;
+export type InvoiceItemRow = Selectable<InvoiceItemTable>;
+export type MachineRow = Selectable<MachineTable>;
 export type VoucherTypeRow = Selectable<VoucherTypeTable>;
 export type IdempotencyKeyRow = Selectable<IdempotencyKeyTable>;
 export type CustomerRow = Selectable<CustomerTable>;
@@ -379,4 +578,15 @@ export interface Database {
   items: ItemTable;
   supplies: SupplyTable;
   stock_movements: StockMovementTable;
+  quotations: QuotationTable;
+  quotation_items: QuotationItemTable;
+  sales_orders: SalesOrderTable;
+  sales_order_items: SalesOrderItemTable;
+  print_jobs: PrintJobTable;
+  job_cards: JobCardTable;
+  delivery_challans: DeliveryChallanTable;
+  delivery_challan_items: DeliveryChallanItemTable;
+  invoices: InvoiceTable;
+  invoice_items: InvoiceItemTable;
+  machines: MachineTable;
 }

@@ -52,8 +52,8 @@ interface MasterListProps<T extends { id: number | string }> {
   queryKey: string;
   columns: ColumnDef<T>[];
   searchPlaceholder?: string;
-  createHref: string;
-  createLabel: string;
+  createHref?: string;
+  createLabel?: string;
   emptyText?: string;
 }
 
@@ -123,11 +123,13 @@ export function MasterList<T extends { id: number | string }>({
               aria-label={`Search ${title}`}
             />
           </div>
-          <Button asChild>
-            <Link href={createHref}>
-              <Plus /> {createLabel}
-            </Link>
-          </Button>
+          {createHref && createLabel ? (
+            <Button asChild>
+              <Link href={createHref}>
+                <Plus /> {createLabel}
+              </Link>
+            </Button>
+          ) : null}
         </div>
       </div>
 

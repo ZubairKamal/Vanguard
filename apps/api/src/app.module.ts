@@ -15,6 +15,7 @@ import { LedgerModule } from './ledger/ledger.module';
 import { SpecialJournalsModule } from './special-journals/special-journals.module';
 import { ItemsModule } from './items/items.module';
 import { StockModule } from './stock/stock.module';
+import { SalesModule } from './sales/sales.module';
 import { SuppliesModule } from './supplies/supplies.module';
 import { VendorsModule } from './vendors/vendors.module';
 import { CommonModule } from './common/common.module';
@@ -54,6 +55,7 @@ import { VouchersModule } from './vouchers/vouchers.module';
     ItemsModule,
     SuppliesModule,
     StockModule,
+    SalesModule,
   ],
   controllers: [AppController, HealthController],
   providers: [
