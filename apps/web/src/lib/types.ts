@@ -109,3 +109,104 @@ export type CustomerPatch = Partial<
 export type VendorPatch = Partial<
   Pick<VendorItem, 'acronym' | 'title' | 'name' | 'address' | 'term_days' | 'rate' | 'status_id'>
 >;
+
+// ---- accounting core (vouchers / journals / ledger) ----
+
+export interface VoucherItem {
+  id: number;
+  voucher_type_id: number | null;
+  number: string | null;
+  voucher_date: string | null;
+  account_id: number | null;
+  department_id: number | null;
+  title: string | null;
+  description: string | null;
+  amount: string | null;
+  cost_center_id: number | null;
+  invoice_number: string | null;
+  cheque_number: string | null;
+  month: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface JournalEntryItem {
+  id: number;
+  voucher_type_id: number | null; // 11 debit leg, 12 credit leg
+  pair_number: string | null;
+  entry_date: string | null;
+  account_id: number | null;
+  department_id: number | null;
+  title: string | null;
+  description: string | null;
+  amount: string | null;
+  month: string | null;
+  company_id: number;
+  vendor_id: number | null;
+  employee_type_id: number | null;
+  reference_type: string | null;
+  reference_id: number | null;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SpecialJournalItem {
+  id: number;
+  entry_date: string | null;
+  vendor_id: number | null;
+  amount: string | null;
+  due_date: string | null;
+  paid_amount: string | null;
+  paid_date: string | null;
+  invoice_number: string | null;
+  department_id: number | null;
+  account_id: number | null;
+  description: string | null;
+  voucher_type_id: number | null; // 11 payable, 12 receivable
+  cost_center_id: number | null;
+  company_id: number;
+  job_card_id: number | null;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TrialBalanceRow {
+  account_id: number;
+  account_name: string;
+  parent_type: number | null;
+  debit: string;
+  credit: string;
+  net: string;
+}
+
+export interface AccountLedgerRow {
+  entry_id: number;
+  entry_date: string;
+  pair_number: string | null;
+  direction: string;
+  amount: string;
+  title: string | null;
+  description: string | null;
+  reference_type: string | null;
+  running_balance: string;
+}
+
+export interface AccountingPeriod {
+  id: number;
+  company_id: number;
+  year: number;
+  month: number;
+  status: string;
+  closed_at: string | null;
+  closed_by: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}

@@ -7,5 +7,6 @@ import { AccountsService } from './accounts.service';
 @Module({
   controllers: [AccountsController],
   providers: [AccountsService, AccountsRepository],
+  exports: [AccountsRepository],
 })
 export class AccountsModule {}

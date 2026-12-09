@@ -10,6 +10,9 @@ import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { CompaniesModule } from './companies/companies.module';
 import { CustomersModule } from './customers/customers.module';
+import { JournalEntriesModule } from './journal-entries/journal-entries.module';
+import { LedgerModule } from './ledger/ledger.module';
+import { SpecialJournalsModule } from './special-journals/special-journals.module';
 import { VendorsModule } from './vendors/vendors.module';
 import { CommonModule } from './common/common.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
@@ -21,6 +24,7 @@ import { DatabaseModule } from './db/database.module';
 import { HealthController } from './health/health.controller';
 import { HealthService } from './health/health.service';
 import { UsersModule } from './users/users.module';
+import { VouchersModule } from './vouchers/vouchers.module';
 
 @Module({
   imports: [
@@ -40,6 +44,10 @@ import { UsersModule } from './users/users.module';
     AccountsModule,
     CustomersModule,
     VendorsModule,
+    VouchersModule,
+    JournalEntriesModule,
+    SpecialJournalsModule,
+    LedgerModule,
   ],
   controllers: [AppController, HealthController],
   providers: [

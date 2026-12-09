@@ -103,6 +103,118 @@ export interface VendorTable {
   updated_at: Generated<Date>;
 }
 
+export interface VoucherTable {
+  id: number;
+  voucher_type_id: number | null;
+  number: string | null;
+  big_number: string | null; // bigint -> node-pg returns string
+  voucher_date: Date | null;
+  account_id: number | null;
+  department_id: number | null;
+  title: string | null;
+  description: string | null;
+  amount: string | null; // numeric(19,4)
+  cash_balance_after: string | null;
+  bank_balance_after: string | null;
+  cost_center_id: number | null;
+  invoice_number: string | null;
+  cheque_number: string | null;
+  month: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface JournalEntryTable {
+  id: number;
+  voucher_type_id: number | null; // 11 = debit leg, 12 = credit leg
+  pair_number: string | null;
+  big_number: string | null;
+  entry_date: Date | null;
+  account_id: number | null;
+  department_id: number | null;
+  title: string | null;
+  description: string | null;
+  amount: string | null;
+  month: string | null;
+  company_id: number;
+  vendor_id: number | null;
+  employee_type_id: number | null;
+  reference_type: string | null;
+  reference_id: number | null;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface SpecialJournalTable {
+  id: number;
+  entry_date: Date | null;
+  vendor_id: number | null;
+  amount: string | null;
+  due_date: Date | null;
+  paid_amount: string | null;
+  paid_date: Date | null;
+  invoice_number: string | null;
+  department_id: number | null;
+  account_id: number | null;
+  description: string | null;
+  voucher_type_id: number | null; // 11 payable, 12 receivable
+  cost_center_id: number | null;
+  company_id: number;
+  job_card_id: number | null;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface AccountBalanceTable {
+  account_id: number;
+  is_debit_balance: boolean | null;
+  balance: string | null;
+  company_id: number;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface AccountingPeriodTable {
+  id: Generated<number>;
+  company_id: number;
+  year: number;
+  month: number;
+  status: string;
+  closed_at: Date | null;
+  closed_by: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface VoucherTypeTable {
+  id: number;
+  company_id: number;
+  description: string | null;
+  acronym: string | null;
+  number_counter: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface IdempotencyKeyTable {
+  id: Generated<string>; // bigint identity -> string
+  company_id: number;
+  key: string;
+  entity_type: string;
+  entity_id: number;
+  created_at: Generated<Date>;
+}
+
 export interface UserTable {
   id: number;
   username: string | null;
@@ -180,6 +292,13 @@ export type ObjectRow = Selectable<ObjectTable>;
 export type OperationRow = Selectable<OperationTable>;
 export type OperationCodeRow = Selectable<OperationCodeTable>;
 export type AccountRow = Selectable<AccountTable>;
+export type VoucherRow = Selectable<VoucherTable>;
+export type JournalEntryRow = Selectable<JournalEntryTable>;
+export type SpecialJournalRow = Selectable<SpecialJournalTable>;
+export type AccountBalanceRow = Selectable<AccountBalanceTable>;
+export type AccountingPeriodRow = Selectable<AccountingPeriodTable>;
+export type VoucherTypeRow = Selectable<VoucherTypeTable>;
+export type IdempotencyKeyRow = Selectable<IdempotencyKeyTable>;
 export type CustomerRow = Selectable<CustomerTable>;
 export type VendorRow = Selectable<VendorTable>;
 export type UserRow = Selectable<UserTable>;
@@ -202,4 +321,11 @@ export interface Database {
   accounts: AccountTable;
   customers: CustomerTable;
   vendors: VendorTable;
+  vouchers: VoucherTable;
+  voucher_types: VoucherTypeTable;
+  journal_entries: JournalEntryTable;
+  special_journals: SpecialJournalTable;
+  account_balances: AccountBalanceTable;
+  accounting_periods: AccountingPeriodTable;
+  idempotency_keys: IdempotencyKeyTable;
 }

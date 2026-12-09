@@ -124,8 +124,10 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   ],
   finance: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
-    { label: 'Vouchers', icon: 'book-open' },
-    { label: 'Journal', icon: 'notebook-pen' },
+    { label: 'Vouchers', icon: 'book-open', href: '/vouchers' },
+    { label: 'Journal', icon: 'notebook-pen', href: '/journal-entries' },
+    { label: 'Special Journals', icon: 'notebook-tabs', href: '/special-journals' },
+    { label: 'Ledger', icon: 'scale', href: '/ledger' },
     { label: 'Chart of Accounts', icon: 'list-tree', href: '/accounts' },
     { label: 'Banking', icon: 'landmark' },
     { label: 'Reports', icon: 'bar-chart-3', dividerBefore: true },

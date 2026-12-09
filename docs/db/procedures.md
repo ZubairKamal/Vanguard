@@ -198,3 +198,27 @@ operation_code_combo, status_combo, status_spjnl_combo, status_reverse_spjnl_com
 - `spBackup`: uses `xp_cmdshell` + hardcoded `sa` password -> drop; replace with `pg_dump` tooling outside the DB.
 
 **Remaining to port** (~218): all master-data CRUD (mechanical pattern already established), voucher/ledger write procs (trans_*, fund_*, gjrnl_*, spjnl_*, vctmp_*), print cycle (quotn/pordr/dchln/invce/jcard), HR/payroll, imports (hcms/zf*/invtyimp), and ~35 report functions. Porting continues in domain batches.
+
+## Accounting core (migration `0010_functions_accounting.sql`, 17 functions)
+
+Ported business procedures for vouchers (TRANS), general journals (GJRNL),
+special journals (SPJNL), period closing and ledger reports.
+
+**Functions**
+- `assert_period_open(company, date)` — rejects writes into closed periods (errcode VGR04).
+- `check_journal_pair_balance()` + deferred constraint trigger on `journal_entries` — every `pair_number` must net to zero at commit (VGR02).
+- `resolve_account(company, name, fallback)` — control accounts by name, seeded-id fallback (replaces legacy hardcoded 100/101/200/120).
+- `journal_document_create(...)` — spGjrnlAdd core: validates legs (amount>0, account exists, direction), requires debit=credit, allocates `GJ-n` pair numbers under advisory lock, inserts legs, applies balances when status=90.
+- `apply_leg_to_balance(leg)` — upserts `account_balances` (debit +, credit -).
+- `voucher_create_draft/transition/post/reverse` — spTransAdd core: VCTYP counter numbering (`ACR-0001`), draft->approved->posted->reversed; posting books balanced legs + moves cost-center cash/bank; reversal creates `REV-` mirror voucher + swapped legs.
+- `journal_approve/post/reverse` — pair-level transitions; post applies balances; reverse creates mirror document.
+- `special_journal_create_draft/transition/post/reverse` — spSpjnlAdd/Pay/Rec cores: payable DR expense/CR AP, receivable DR AR/CR income.
+- `accounting_period_close(company, year, month, user)` — upserts closed period.
+- `trial_balance(company, from, to)` / `account_ledger(company, account, from, to)` — report queries over posted legs.
+
+**Deliberate deviations from legacy**
+- Single-transaction functions; no COMMIT inside procs.
+- ids via `max(id)+1` under `pg_advisory_xact_lock` (legacy used IDENTITY-style counters inconsistently).
+- debit=credit enforced in DB (function check + deferred trigger), not just app code.
+- Period closing enforced at the DB layer for all document types.
+- Hardcoded control-account ids replaced by name resolution with fallback.
