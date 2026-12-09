@@ -232,10 +232,11 @@ export const SEED_STATEMENTS = [
     (1, 'Mr', 1), (2, 'Ms', 1), (3, 'Dr', 1), (4, 'Mrs', 1)`,
 
   // users: admin (id 10/1 mirrors legacy superuser) + staff
+  // password_hash is argon2id of 'ChangeMe123!' (dev-only seed credential)
   `insert into users (id, username, name, password_hash, user_type_id, company_id, department_id, is_logged_in, status_id) values
-    (10, 'admin', 'System Administrator', 'da39a3ee5e6b4b0d3255bfef95601890afd80709', 1, 1, 1, false, 10),
-    (11, 'accountant', 'Accounts User', 'da39a3ee5e6b4b0d3255bfef95601890afd80709', 2, 1, 1, false, 10),
-    (12, 'sales', 'Sales User', 'da39a3ee5e6b4b0d3255bfef95601890afd80709', 3, 1, 3, false, 10)`,
+    (10, 'admin', 'System Administrator', '$argon2id$v=19$m=65536,t=3,p=4$cda2IIszHpxMiDyX5rdblA$7VUwUFi61LoYr8JQZw0xv9Qe2Rw5SpvrjCHFz6FNGQ4', 1, 1, 1, false, 10),
+    (11, 'accountant', 'Accounts User', '$argon2id$v=19$m=65536,t=3,p=4$cda2IIszHpxMiDyX5rdblA$7VUwUFi61LoYr8JQZw0xv9Qe2Rw5SpvrjCHFz6FNGQ4', 2, 1, 1, false, 10),
+    (12, 'sales', 'Sales User', '$argon2id$v=19$m=65536,t=3,p=4$cda2IIszHpxMiDyX5rdblA$7VUwUFi61LoYr8JQZw0xv9Qe2Rw5SpvrjCHFz6FNGQ4', 3, 1, 3, false, 10)`,
 
   // privileges: admin gets all operations on all objects
   `insert into user_privileges (id, user_id, company_id, object_id, operation_code)

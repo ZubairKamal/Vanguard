@@ -3,7 +3,8 @@ import pg from 'pg';
 
 import type { Database } from './types';
 
-export type { AuditLogTable, Database } from './types';
+export type { Database } from './types';
+export type * from './types';
 
 const { Pool } = pg;
 

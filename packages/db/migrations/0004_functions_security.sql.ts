@@ -32,12 +32,18 @@ end $$`,
     p_inuscode integer, p_inamcode integer, p_inobcode integer,
     p_inopcode text, out p_retval integer
   ) returns integer language plpgsql as $$
+declare
+  v_code text := case p_inopcode
+    when '10' then 'VIEW' when '20' then 'ADD' when '30' then 'DELETE'
+    when '40' then 'EDIT' when '50' then 'DISCARD' when '60' then 'REVERSE'
+    else upper(p_inopcode) end;
 begin
   -- legacy used CHARINDEX(needle||',', haystack): substring match on op string.
+  -- operation_code is now a single named code per row (FK -> operation_codes).
   -- company_id filter added: legacy ignored p_inamcode here (security fix).
   perform 1 from user_privileges
   where user_id = p_inuscode and object_id = p_inobcode and company_id = p_inamcode
-    and position((p_inopcode || ',') in operation_code) > 0
+    and operation_code = v_code
   limit 1;
   if not found then
     p_retval := 1001; -- insufficient privileges
@@ -50,10 +56,15 @@ end $$`,
     p_inuscode integer, p_inamcode integer, p_inobcode integer,
     p_inopcode text, out p_retval integer
   ) returns integer language plpgsql as $$
+declare
+  v_code text := case p_inopcode
+    when '10' then 'VIEW' when '20' then 'ADD' when '30' then 'DELETE'
+    when '40' then 'EDIT' when '50' then 'DISCARD' when '60' then 'REVERSE'
+    else upper(p_inopcode) end;
 begin
   perform 1 from user_privileges
   where company_id = p_inamcode and user_id = p_inuscode and object_id = p_inobcode
-    and position((p_inopcode || ',') in operation_code) > 0
+    and operation_code = v_code
   limit 1;
   if not found then
     p_retval := 1001;
@@ -119,7 +130,7 @@ begin
           upper(encode(digest(p_vcuspswd, 'sha1'), 'hex')), 0, p_inamcode,
           0, false, 0, 10, 0);
   v_desc := 'The user ''' || p_vcusname || ''' has added record no. ''' || p_inuscode || ''' of ''Users.''';
-  v_log := user_log_add(p_inuslogn, 10, 140, 20, p_inuscode, v_desc);
+  v_log := user_log_add(p_inuslogn, 10, 140, 2, p_inuscode, v_desc); -- operations.id 2 = Add
   if v_log = 2004 then
     raise exception 'user log failed' using errcode = 'VGR01';
   end if;
@@ -151,7 +162,7 @@ begin
   end if;
   select name into v_name from users where id = p_inuscode;
   v_desc := 'The user "' || v_name || '" has deleted record no. "' || p_inuscode || ' of "Users."';
-  v_log := user_log_add(p_inuslogn, p_inamcode, 450, 30, p_inuscode, v_desc);
+  v_log := user_log_add(p_inuslogn, p_inamcode, 450, 4, p_inuscode, v_desc); -- operations.id 4 = Delete
   if v_log = 2004 then
     raise exception 'user log failed' using errcode = 'VGR01';
   end if;
@@ -195,7 +206,7 @@ begin
   end if;
   select name into v_name from users where id = p_inuscode;
   v_desc := 'The user "' || v_name || '" has modified record no. "' || p_inuscode || ' of "Users."';
-  v_log := user_log_add(p_inuslogn, p_inamlogn, 450, 40, p_inuscode, v_desc);
+  v_log := user_log_add(p_inuslogn, p_inamlogn, 450, 3, p_inuscode, v_desc); -- operations.id 3 = Edit
   if v_log = 2004 then
     raise exception 'user log failed' using errcode = 'VGR01';
   end if;
@@ -233,15 +244,17 @@ begin
   end if;
 
   -- superuser (10/10) promoted to type 1 gets all ops on all objects
+  -- (one user_privileges row per operation_code — normalized model)
   if p_inutcode = 1 and p_inuscode = 10 and p_inamcode = 10 then
     insert into user_privileges (id, user_id, company_id, object_id, operation_code)
     select coalesce((select max(id) from user_privileges), 0)
-             + row_number() over (order by o.id),
-           p_inuscode, p_inamcode, o.id, '10, 20, 30, 40, 50, 60'
-    from objects o
+             + row_number() over (order by o.id, oc.code),
+           p_inuscode, p_inamcode, o.id, oc.code
+    from objects o cross join operation_codes oc
     where not exists (
       select 1 from user_privileges up where up.user_id = p_inuscode
         and up.company_id = p_inamcode and up.object_id = o.id
+        and up.operation_code = oc.code
     );
   end if;
 
@@ -271,7 +284,7 @@ begin
   end if;
   select name into v_name from users where id = p_inuscode;
   v_desc := 'The user ''' || v_name || ''' has modified record no. ''' || p_inuscode || ''' of ''Users.''';
-  v_log := user_log_add(p_inuslogn, 10, 140, 40, p_inuscode, v_desc);
+  v_log := user_log_add(p_inuslogn, 10, 140, 3, p_inuscode, v_desc); -- operations.id 3 = Edit
   if v_log = 2004 then
     raise exception 'user log failed' using errcode = 'VGR01';
   end if;
@@ -391,7 +404,7 @@ begin
   values (p_inupcode, p_inuscode, p_inamcode, p_inobcode, p_vcopcode, 0);
   select name into v_name from users where id = p_inuscode;
   v_desc := 'The user "' || v_name || '" has added record no. "' || p_inupcode || ' of "User Privileges."';
-  v_log := user_log_add(p_inuslogn, p_inamcode, 470, 20, p_inupcode::integer, v_desc);
+  v_log := user_log_add(p_inuslogn, p_inamcode, 470, 2, p_inupcode::integer, v_desc); -- operations.id 2 = Add
   if v_log = 2004 then
     raise exception 'user log failed' using errcode = 'VGR01';
   end if;
@@ -417,7 +430,7 @@ begin
   end if;
   select name into v_name from users where id = p_inuscode;
   v_desc := 'The user "' || v_name || '" has deleted record no. "' || p_inupcode || ' of "User Privileges."';
-  v_log := user_log_add(p_inuscode, 10, 470, 30, p_inupcode::integer, v_desc);
+  v_log := user_log_add(p_inuscode, 10, 470, 4, p_inupcode::integer, v_desc); -- operations.id 4 = Delete
   if v_log = 2004 then
     raise exception 'user log failed' using errcode = 'VGR01';
   end if;
@@ -468,25 +481,16 @@ end $$`,
   ) returns integer language plpgsql as $$
 declare v_count integer;
 begin
-  if exists (select 1 from user_privileges where company_id = p_inamcode and user_id = p_inuscode) then
-    update user_privileges set operation_code = '10, 20, 30, 40, 50, 60', version = version + 1
-    where company_id = p_inamcode and user_id = p_inuscode;
-    get diagnostics v_count = row_count;
-  else
-    -- legacy rebuilt grants from the user's assigned-objects XML (VCUSMODL, not ported);
-    -- fall back to all objects covered by the user's module grants.
-    insert into user_privileges (id, user_id, company_id, object_id, operation_code)
-    select coalesce((select max(id) from user_privileges), 0)
-             + row_number() over (order by o.id),
-           p_inuscode, p_inamcode, o.id, '10, 20, 30, 40, 50, 60'
-    from objects o
-    where o.module_id in (select module_id from user_modules
-                          where user_id = p_inuscode and company_id = p_inamcode)
-      and not exists (select 1 from user_privileges up
-                      where up.user_id = p_inuscode and up.company_id = p_inamcode
-                        and up.object_id = o.id);
-    get diagnostics v_count = row_count;
-  end if;
+  -- normalized model: one row per (object, operation_code); "all" = every code
+  delete from user_privileges where company_id = p_inamcode and user_id = p_inuscode;
+  insert into user_privileges (id, user_id, company_id, object_id, operation_code)
+  select coalesce((select max(id) from user_privileges), 0)
+           + row_number() over (order by o.id, oc.code),
+         p_inuscode, p_inamcode, o.id, oc.code
+  from objects o cross join operation_codes oc
+  where o.module_id in (select module_id from user_modules
+                        where user_id = p_inuscode and company_id = p_inamcode);
+  get diagnostics v_count = row_count;
   if v_count = 0 then
     p_retval := 2001; return;
   end if;
@@ -498,16 +502,8 @@ end $$`,
   ) returns integer language plpgsql as $$
 declare v_count integer;
 begin
-  if exists (select 1 from user_privileges where company_id = p_inamcode and user_id = p_inuscode) then
-    update user_privileges set operation_code = '0', version = version + 1
-    where company_id = p_inamcode and user_id = p_inuscode;
-  else
-    insert into user_privileges (id, user_id, company_id, object_id, operation_code)
-    select coalesce((select max(id) from user_privileges), 0)
-             + row_number() over (order by id),
-           p_inuscode, p_inamcode, id, '0'
-    from objects;
-  end if;
+  -- "none" = revoke every grant for this user+company
+  delete from user_privileges where company_id = p_inamcode and user_id = p_inuscode;
   get diagnostics v_count = row_count;
   if v_count = 0 then
     p_retval := 2001; return;
@@ -521,8 +517,15 @@ end $$`,
   ) returns integer language plpgsql as $$
 declare v_count integer;
 begin
-  update user_privileges set operation_code = p_vcopcode, version = version + 1
+  -- normalized model: replace the object's grants with the single given code
+  -- (p_vcopcode is a named code from operation_codes; '0'/'NONE' revokes all)
+  delete from user_privileges
   where company_id = p_inamcode and user_id = p_inuscode and object_id = p_inobcode;
+  if upper(p_vcopcode) not in ('0', 'NONE', '') then
+    insert into user_privileges (id, user_id, company_id, object_id, operation_code)
+    values (coalesce((select max(id) from user_privileges), 0) + 1,
+            p_inuscode, p_inamcode, p_inobcode, upper(p_vcopcode));
+  end if;
   get diagnostics v_count = row_count;
   if v_count = 0 then
     p_retval := 2001; return;
