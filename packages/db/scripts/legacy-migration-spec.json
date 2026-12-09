@@ -1,0 +1,4575 @@
+{
+  "generatedBy": "scripts/gen-legacy-migration-spec.mjs",
+  "tables": {
+    "accounts": {
+      "legacy": "ACCHD",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INACCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCACNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INACPRNT",
+          "name": "parent_type",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "VCACDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "BTACDEBT",
+          "name": "is_debit_nature",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": "MNACBALN",
+          "name": "balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INACVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "companies": {
+      "legacy": "ACMST",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INAMCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCAMDESC",
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "old": "VCAMGSTN",
+          "name": "gst_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCAMNTNN",
+          "name": "ntn_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCAMADDR",
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCAMCONT",
+          "name": "contact",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "departments": {
+      "legacy": "DEPTT",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INDPCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCDPACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCDPDESC",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDPVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "cost_centers": {
+      "legacy": "CSTCN",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INCCCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCCCACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCCDESC",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNCCOCSH",
+          "name": "opening_cash",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCCCASH",
+          "name": "cash_balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCCOBNK",
+          "name": "opening_bank",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCCBANK",
+          "name": "bank_balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INCCTRCN",
+          "name": "voucher_counter",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCTMCN",
+          "name": "temp_voucher_counter",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCGJCN",
+          "name": "journal_counter",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTCCZFNZ",
+          "name": "last_fund_adjustment_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "cash_transfer_log": {
+      "legacy": "CCLOG",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INCLCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVCTYPE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNCLCASH",
+          "name": "cash_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCLBANK",
+          "name": "bank_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCLPCSH",
+          "name": "petty_cash_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCLPBNK",
+          "name": "petty_bank_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCCLDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTCLDATE",
+          "name": "transfer_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "cost_center_daily_totals": {
+      "legacy": "CCDTL",
+      "pk": [
+        "company_id",
+        "total_date",
+        "name"
+      ],
+      "columns": [
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCCDNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "old": "DTCDDATE",
+          "name": "total_date",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "old": "MNCDCASH",
+          "name": "cash_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCDBANK",
+          "name": "bank_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNCDTOTL",
+          "name": "total_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCDVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "vouchers": {
+      "legacy": "TRANS",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTRCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCTRNMBR",
+          "name": "number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "BITRVNMB",
+          "name": "big_number",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "old": "DTTRDATE",
+          "name": "voucher_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCTRTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCTRDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNTRAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNTRCBAL",
+          "name": "cash_balance_after",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNTRBBAL",
+          "name": "bank_balance_after",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCTRINVC",
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCTRCHQD",
+          "name": "cheque_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCTRMNTH",
+          "name": "month",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INTRVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "journal_entries": {
+      "legacy": "GJRNL",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INGJCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCGJNMBR",
+          "name": "pair_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "BIGJVNMB",
+          "name": "big_number",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "old": "DTGJDATE",
+          "name": "entry_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCGJTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCGJDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNGJAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCGJMNTH",
+          "name": "month",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INETCODE",
+          "name": "employee_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCGJRTYP",
+          "name": "reference_type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INGJREFR",
+          "name": "reference_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INGJVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "special_journals": {
+      "legacy": "SPJNL",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INSJCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTSJENTD",
+          "name": "entry_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNSJAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTSJDUED",
+          "name": "due_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "MNSJPAID",
+          "name": "paid_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTSJPDAT",
+          "name": "paid_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCSJINVC",
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCSJDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INJCCODE",
+          "name": "job_card_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INSJVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "special_journals_archive": {
+      "legacy": "SPJNL1",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INSJCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTSJENTD",
+          "name": "entry_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNSJAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTSJDUED",
+          "name": "due_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "MNSJPAID",
+          "name": "paid_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTSJPDAT",
+          "name": "paid_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCSJINVC",
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCSJDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INSJVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "temp_vouchers": {
+      "legacy": "VCTMP",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTMCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCTMNMBR",
+          "name": "number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "BITMVNMB",
+          "name": "big_number",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "old": "DTTMDATE",
+          "name": "voucher_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCTMTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCTMDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNTMAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNTMPAID",
+          "name": "paid_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTTMPDAT",
+          "name": "paid_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INTMVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "temp_vouchers_archive": {
+      "legacy": "VCTMP1",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTMCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCTMNMBR",
+          "name": "number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "BITMVNMB",
+          "name": "big_number",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "old": "DTTMDATE",
+          "name": "voucher_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCTMTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCTMDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNTMAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNTMPAID",
+          "name": "paid_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTTMPDAT",
+          "name": "paid_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INTMVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "voucher_types": {
+      "legacy": "VCTYP",
+      "pk": [
+        "id",
+        "company_id"
+      ],
+      "columns": [
+        {
+          "old": "INVTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCVTDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVTACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INVTCNTR",
+          "name": "number_counter",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "titles": {
+      "legacy": "TITLE",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTLCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCTLDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "titles_archive": {
+      "legacy": "TITLE1",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTLCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCTLDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "title_items": {
+      "legacy": "TLIST",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTLCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCTLNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "fund_adjustments": {
+      "legacy": "ZFNZF",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INZNCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTZNDATE",
+          "name": "adjustment_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCZNDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNZNAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "backup_logs": {
+      "legacy": "BKLOG",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INBKCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTBKDATE",
+          "name": "backup_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCBKDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "staging_excel": {
+      "legacy": "EXCEL",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INTRCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTTRDATE",
+          "name": "voucher_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCTRTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCTRDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNTRAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "BTTRPOST",
+          "name": "is_posted",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "staging_payable": {
+      "legacy": "EXCEP",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INSJCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTSJENTD",
+          "name": "entry_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCSJDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNSJAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "BTSJPOST",
+          "name": "is_posted",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "staging_receivable": {
+      "legacy": "EXCER",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INSJCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTSJENTD",
+          "name": "entry_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INCCCODE",
+          "name": "cost_center_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCSJDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNSJAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "BTSJPOST",
+          "name": "is_posted",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "account_balances": {
+      "legacy": "GLDGR",
+      "pk": [
+        "account_id"
+      ],
+      "columns": [
+        {
+          "old": "INACCODE",
+          "name": "account_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "BTTBDEBT",
+          "name": "is_debit_balance",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": "MNTBBALN",
+          "name": "balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "quotations": {
+      "legacy": "QUOTN",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INQTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCQTOREF",
+          "name": "customer_reference",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTQTOREF",
+          "name": "customer_reference_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCQTYREF",
+          "name": "quotation_reference",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTQTYREF",
+          "name": "quotation_reference_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "MNQTAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "TICSTERM",
+          "name": "payment_term_days",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INQTVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "quotation_items": {
+      "legacy": "QITEM",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INQICODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INQTCODE",
+          "name": "quotation_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INITCODE",
+          "name": "item_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INQIQNTY",
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNQIRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCQIDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INQIVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "sales_orders": {
+      "legacy": "PORDR",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INPOCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCPOSACC",
+          "name": "customer_account",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPONMBR",
+          "name": "number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTPODATE",
+          "name": "order_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCPOADDR",
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNPOGSTX",
+          "name": "gst_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNPOAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTPODLVR",
+          "name": "delivery_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INQTCODE",
+          "name": "quotation_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INPOVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "sales_order_items": {
+      "legacy": "PITEM",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INPICODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INPOCODE",
+          "name": "sales_order_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INITCODE",
+          "name": "item_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INPIQNTY",
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNPIRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCPIDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INPIVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "delivery_challans": {
+      "legacy": "DCHLN",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INDCCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCDCYREF",
+          "name": "challan_reference",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCDCNMBR",
+          "name": "number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTDCDATE",
+          "name": "challan_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INPOCODE",
+          "name": "sales_order_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDCVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "delivery_challan_items": {
+      "legacy": "DITEM",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INDICODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INDCCODE",
+          "name": "delivery_challan_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INITCODE",
+          "name": "item_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INDIQNTY",
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNDIRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCDIDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INDIVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "invoices": {
+      "legacy": "INVCE",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INICCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCICNMBR",
+          "name": "number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTICDATE",
+          "name": "invoice_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "MNICGSTX",
+          "name": "gst_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNICAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INDCCODE",
+          "name": "delivery_challan_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INICVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "invoice_items": {
+      "legacy": "IITEM",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INIICODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INICCODE",
+          "name": "invoice_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INITCODE",
+          "name": "item_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INIIQNTY",
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNIIRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCIIDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INIIVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "items": {
+      "legacy": "ITEMS",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INITCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCITTYPE",
+          "name": "type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCITBRAN",
+          "name": "branch",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCITSIZE",
+          "name": "size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCITMATR",
+          "name": "material",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCITPROC",
+          "name": "process",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INITVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "inventory_orders": {
+      "legacy": "INVOR",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INODCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTODDATE",
+          "name": "order_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCODINVC",
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTODINVC",
+          "name": "invoice_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCODTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCODDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNODAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INODVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "inventory_transactions": {
+      "legacy": "INVTY",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INIVCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INODCODE",
+          "name": "inventory_order_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INSPCODE",
+          "name": "supply_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVTCODE",
+          "name": "voucher_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTIVDATE",
+          "name": "transaction_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCIVINVC",
+          "name": "invoice_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTIVINVC",
+          "name": "invoice_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCIVTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCIVDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INIVQNTY",
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNIVRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INIVVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "supplies": {
+      "legacy": "SUPPL",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INSPCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCSPDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INSPQNTY",
+          "name": "quantity",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INSPVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "materials": {
+      "legacy": "MATRL",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INMTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTMTDATE",
+          "name": "material_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCMTNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCMTBRAN",
+          "name": "branch",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INMTGRAM",
+          "name": "grammage",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNMTHEIG",
+          "name": "height",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTWIDT",
+          "name": "width",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKMK",
+          "name": "pack_marking",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGMK",
+          "name": "kg_marking",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTQNTY",
+          "name": "quantity",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INMTFACT",
+          "name": "factor",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKCS",
+          "name": "pack_cost",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGCS",
+          "name": "kg_cost",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKCR",
+          "name": "pack_rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGCR",
+          "name": "kg_rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "material_orders": {
+      "legacy": "MORDR",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INMTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTMTDATE",
+          "name": "order_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCMTNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCMTBRAN",
+          "name": "branch",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INMTGRAM",
+          "name": "grammage",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNMTHEIG",
+          "name": "height",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTWIDT",
+          "name": "width",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTQNTY",
+          "name": "quantity",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKCP",
+          "name": "pack_cost_price",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGCP",
+          "name": "kg_cost_price",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKSP",
+          "name": "pack_sale_price",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGSP",
+          "name": "kg_sale_price",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKCAR",
+          "name": "kg_carry",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INMTFACT",
+          "name": "factor",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKCS",
+          "name": "pack_cost",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGCS",
+          "name": "kg_cost",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKCR",
+          "name": "pack_rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGCR",
+          "name": "kg_rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTWTAX",
+          "name": "with_tax_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "material_order_payments": {
+      "legacy": "MORDR1",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INMTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTMTDATE",
+          "name": "order_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCMTNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCMTBRAN",
+          "name": "branch",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INMTGRAM",
+          "name": "grammage",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNMTHEIG",
+          "name": "height",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTWIDT",
+          "name": "width",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKCP",
+          "name": "pack_cost_price",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTPKMK",
+          "name": "pack_marking",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTQNTY",
+          "name": "quantity",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTAMNT",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKCAR",
+          "name": "kg_carry",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNMTWTAX",
+          "name": "with_tax_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "TIMTPTYP",
+          "name": "payment_type",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "DTMTPAID",
+          "name": "paid_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "BTMTPRFT",
+          "name": "is_profit",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": "MNMTKGCP",
+          "name": "kg_cost_price",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INMTFACT",
+          "name": "factor",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "print_jobs": {
+      "legacy": "PRJOB",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INPJCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCPJDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPJTYPE",
+          "name": "job_type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCPJCOMP",
+          "name": "company",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPJBORD",
+          "name": "board_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPJPSIZ",
+          "name": "press_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPJCSIZ",
+          "name": "cut_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INPJPRUP",
+          "name": "press_uploads",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCPJSSIZ",
+          "name": "sheet_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INPJCOLR",
+          "name": "colors",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INPJSIDE",
+          "name": "sides",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNPJRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INPJVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "job_cards": {
+      "legacy": "JCARD",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INJCCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INMCCODE",
+          "name": "machine_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INICCODE",
+          "name": "invoice_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCJCCOMP",
+          "name": "company",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INPCCODE",
+          "name": "print_job_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCJCPSIZ",
+          "name": "press_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNJCPQTY",
+          "name": "press_quantity",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCJCSSIZ",
+          "name": "cut_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNJCSQTY",
+          "name": "cut_quantity",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCSBQT",
+          "name": "bulk_quantity",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INJCCOLR",
+          "name": "colors",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INJCSIDE",
+          "name": "sides",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNJCIMPR",
+          "name": "impressions",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "DTJCDATE",
+          "name": "job_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTJCSDAT",
+          "name": "start_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTJCEDAT",
+          "name": "end_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INJCMKR1",
+          "name": "makeready_1",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INJCMKR2",
+          "name": "makeready_2",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCJCCSIZ",
+          "name": "customer_size",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNJCCAMT",
+          "name": "component_c_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCPAMT",
+          "name": "component_p_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCDAMT",
+          "name": "component_d_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCSAMT",
+          "name": "component_s_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCUAMT",
+          "name": "component_u_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCLAMT",
+          "name": "component_l_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCTAMT",
+          "name": "component_t_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNJCAMNT",
+          "name": "total_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "VCJCREMK",
+          "name": "remarks",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INJCVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "job_delays": {
+      "legacy": "JDLAY",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INJDCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTJDDATE",
+          "name": "delay_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INDLCODE",
+          "name": "delay_reason_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INJCCODE",
+          "name": "job_card_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INMCCODE",
+          "name": "machine_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTJDSDAT",
+          "name": "start_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTJDEDAT",
+          "name": "end_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "VCJDREMK",
+          "name": "remarks",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INJDVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "machines": {
+      "legacy": "MACHN",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INMCCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCMCACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCMCNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "delay_reasons": {
+      "legacy": "DELAY",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INDLCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INDLDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "process_boards": {
+      "legacy": "PRCBO",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INPCCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCPCDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "employees": {
+      "legacy": "EMPLY",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INEMCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCEMACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCEMTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCEMNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCEMFNAM",
+          "name": "father_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INDSCODE",
+          "name": "designation_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCEMOJDS",
+          "name": "ojds",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INETCODE",
+          "name": "employee_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNEMSALR",
+          "name": "monthly_salary",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNEMFSAL",
+          "name": "overtime_factor",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INEMALLW",
+          "name": "allowance",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCEMNICD",
+          "name": "nic_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCEMADDR",
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCEMCONT",
+          "name": "contact",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCEMQLFC",
+          "name": "qualification",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DTEMJOIN",
+          "name": "join_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTEMRSGN",
+          "name": "resign_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTEMSIIN",
+          "name": "default_shift_in",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTEMSIOF",
+          "name": "default_shift_out",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INEMWKHR",
+          "name": "weekly_hours",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INEMALEV",
+          "name": "annual_leave_balance",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INEMCLEV",
+          "name": "casual_leave_balance",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INEMSLEV",
+          "name": "sick_leave_balance",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INEMSTLV",
+          "name": "total_leave_balance",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INEMVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "shift_slabs": {
+      "legacy": "EMSLB",
+      "pk": [
+        "slab_date",
+        "company_id"
+      ],
+      "columns": [
+        {
+          "old": "DTEMDATE",
+          "name": "slab_date",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "old": "DTEMSIIN",
+          "name": "shift_in",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTEMSIOF",
+          "name": "shift_out",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INEMWKHR",
+          "name": "weekly_hours",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "BTEMOFFD",
+          "name": "is_off_day",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "attendance": {
+      "legacy": "ATTND",
+      "pk": [
+        "employee_id",
+        "attendance_date",
+        "punch_time",
+        "punch_type"
+      ],
+      "columns": [
+        {
+          "old": "INEMCODE",
+          "name": "employee_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTATDATE",
+          "name": "attendance_date",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "old": "DTATTIME",
+          "name": "punch_time",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "old": "TIATTYPE",
+          "name": "punch_type",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "employee_logs": {
+      "legacy": "EMLOG",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INELCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INEMCODE",
+          "name": "employee_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "DTELSIIN",
+          "name": "shift_in",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "DTELSIOF",
+          "name": "shift_out",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "TISGCODE",
+          "name": "sign_code",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "TILTCODE",
+          "name": "late_code",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "employee_types": {
+      "legacy": "ENTYP",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INETCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCETNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "employee_type_details": {
+      "legacy": "EMTYP",
+      "pk": [
+        "employee_type_id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INETCODE",
+          "name": "employee_type_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCETTYPE",
+          "name": "detail",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "vendors": {
+      "legacy": "VENDR",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INVNCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCVNACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVNTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVNNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVNADDR",
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNVNAMNT",
+          "name": "balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "TIVNTERM",
+          "name": "term_days",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "MNVNRATE",
+          "name": "rate",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVNVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "vendors_legacy": {
+      "legacy": "VENDR1",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INVNCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCVNACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVNTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVNNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCVNADDR",
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNVNAMNT",
+          "name": "balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "TIVNTERM",
+          "name": "term_days",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INVNVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "customers": {
+      "legacy": "CUSTM",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INCSCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCCSACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCSTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCSNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCSADDR",
+          "name": "address",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCSCONT",
+          "name": "contact",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "MNCSAMNT",
+          "name": "balance",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "TICSTERM",
+          "name": "term_days",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "VCCSGSTN",
+          "name": "gst_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCSNTNN",
+          "name": "ntn_number",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCSVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "contacts": {
+      "legacy": "VCONT",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INCOCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INVNCODE",
+          "name": "vendor_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INCSCODE",
+          "name": "customer_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "VCCOTITL",
+          "name": "title",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCONAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCODESG",
+          "name": "designation",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCCOCELL",
+          "name": "cell",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "users": {
+      "legacy": "USERS",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INUSCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCUSIDNT",
+          "name": "username",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCUSNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCUSPSWD",
+          "name": "password_hash",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INUTCODE",
+          "name": "user_type_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INDPCODE",
+          "name": "department_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "BTUSLOGN",
+          "name": "is_logged_in",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": "INOBCODE",
+          "name": "default_object_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INUSVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "user_privileges": {
+      "legacy": "USPRV",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INUPCODE",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INOBCODE",
+          "name": "object_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCOPCODE",
+          "name": "operation_code",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INUPVRSN",
+          "name": "version",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "user_modules": {
+      "legacy": "USMOD",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INUMCODE",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "TIYMCODE",
+          "name": "module_id",
+          "type": "smallint",
+          "nullable": true
+        }
+      ]
+    },
+    "user_logs": {
+      "legacy": "USLOG",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INULCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INUSCODE",
+          "name": "user_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INAMCODE",
+          "name": "company_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "INOBCODE",
+          "name": "object_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "INOPCODE",
+          "name": "operation_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTULTIME",
+          "name": "occurred_at",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "INULKEYV",
+          "name": "entity_key",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCULDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "user_types": {
+      "legacy": "USTYP",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INUTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCUTNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCUTMODL",
+          "name": "module_list",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "modules": {
+      "legacy": "YMODL",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "TIYMCODE",
+          "name": "id",
+          "type": "smallint",
+          "nullable": false
+        },
+        {
+          "old": "VCYMNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "TIYMSORT",
+          "name": "sort_order",
+          "type": "smallint",
+          "nullable": true
+        }
+      ]
+    },
+    "features": {
+      "legacy": "YFEAT",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "TIYFCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCYFNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCYFPNAM",
+          "name": "parent_name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "TIYMCODE",
+          "name": "module_id",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "BTYFMITM",
+          "name": "is_menu_item",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "old": "TIYFSORT",
+          "name": "sort_order",
+          "type": "smallint",
+          "nullable": true
+        }
+      ]
+    },
+    "objects": {
+      "legacy": "YOBJT",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INOBCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCOBNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCOBDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCOBIURL",
+          "name": "url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "TIYMCODE",
+          "name": "module_id",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "TIOBNODE",
+          "name": "node_type",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "VCOBNDES",
+          "name": "node_description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "TIOBSORT",
+          "name": "sort_order",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        }
+      ]
+    },
+    "operations": {
+      "legacy": "YODES",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INOPCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCOPNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "old": "VCOPDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": false
+        }
+      ]
+    },
+    "operation_codes": {
+      "legacy": "YOPRN",
+      "pk": [
+        "code"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "VCOPCODE",
+          "name": "code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "old": "VCOPDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": false
+        }
+      ]
+    },
+    "privilege_matrix": {
+      "legacy": "YPRVL",
+      "pk": [
+        "object_id",
+        "operation_code"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INOBCODE",
+          "name": "object_id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCOPCODE",
+          "name": "operation_code",
+          "type": "text",
+          "nullable": false
+        }
+      ]
+    },
+    "statuses": {
+      "legacy": "YSTTS",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INYSCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCYSDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "due_installments": {
+      "legacy": "PGDIP",
+      "pk": [
+        "id"
+      ],
+      "columns": [
+        {
+          "old": "INPDCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCPDACRN",
+          "name": "acronym",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPDNAME",
+          "name": "name",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "VCPDTYPE",
+          "name": "type",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "INPDBTCH",
+          "name": "batch",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": "MNPDADUE",
+          "name": "due_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "MNPDAREC",
+          "name": "received_amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "INYSCODE",
+          "name": "status_id",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "fatwa_entries": {
+      "legacy": "FATWA",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INFTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "DTFTDATE",
+          "name": "entry_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "NVFTDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "NVFTWRTR",
+          "name": "writer",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "NVFTVRF1",
+          "name": "verifier_1",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "NVFTVRF2",
+          "name": "verifier_2",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "NVFTVRF3",
+          "name": "verifier_3",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "NVFTINTR",
+          "name": "intro",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "research_rows": {
+      "legacy": "RSRCH",
+      "pk": [],
+      "noPk": true,
+      "columns": [
+        {
+          "old": "Type",
+          "name": "row_type",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "Date",
+          "name": "row_date",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "Service",
+          "name": "service",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "Department",
+          "name": "department",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "Account",
+          "name": "account",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "Cost Center",
+          "name": "cost_center",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "DETAILS",
+          "name": "details",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "CHQ / SLIP #",
+          "name": "cheque_slip_number",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "Amount",
+          "name": "amount",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "Running",
+          "name": "running_total",
+          "type": "numeric",
+          "nullable": true
+        },
+        {
+          "old": "F11",
+          "name": "f11",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": "F12",
+          "name": "f12",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "old": "F13",
+          "name": "f13",
+          "type": "timestamptz",
+          "nullable": true
+        },
+        {
+          "old": null,
+          "name": "company_id",
+          "type": "integer",
+          "nullable": false,
+          "addedCompany": true
+        }
+      ]
+    },
+    "stat_lookup": {
+      "legacy": "STATS",
+      "pk": [
+        "id"
+      ],
+      "global": true,
+      "columns": [
+        {
+          "old": "INSTCODE",
+          "name": "id",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "old": "VCSTDESC",
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    }
+  },
+  "order": [
+    "companies",
+    "statuses",
+    "modules",
+    "features",
+    "objects",
+    "operations",
+    "operation_codes",
+    "user_types",
+    "users",
+    "departments",
+    "delay_reasons",
+    "employee_types",
+    "employee_type_details",
+    "machines",
+    "accounts",
+    "cost_centers",
+    "voucher_types",
+    "items",
+    "customers",
+    "vendors",
+    "vendors_legacy",
+    "contacts",
+    "supplies",
+    "materials",
+    "material_orders",
+    "material_order_payments",
+    "quotations",
+    "quotation_items",
+    "sales_orders",
+    "sales_order_items",
+    "delivery_challans",
+    "delivery_challan_items",
+    "invoices",
+    "invoice_items",
+    "inventory_orders",
+    "inventory_transactions",
+    "print_jobs",
+    "job_cards",
+    "job_delays",
+    "process_boards",
+    "employees",
+    "shift_slabs",
+    "attendance",
+    "employee_logs",
+    "vouchers",
+    "journal_entries",
+    "special_journals",
+    "special_journals_archive",
+    "temp_vouchers",
+    "temp_vouchers_archive",
+    "titles",
+    "titles_archive",
+    "title_items",
+    "cash_transfer_log",
+    "cost_center_daily_totals",
+    "account_balances",
+    "fund_adjustments",
+    "backup_logs",
+    "staging_excel",
+    "staging_payable",
+    "staging_receivable",
+    "due_installments",
+    "fatwa_entries",
+    "research_rows",
+    "stat_lookup",
+    "user_privileges",
+    "user_modules",
+    "user_logs",
+    "privilege_matrix"
+  ]
+}

@@ -702,7 +702,7 @@ export const TABLE_MAP = {
   },
   EMSLB: {
     name: 'shift_slabs',
-    pk: 'DTEMDATE',
+    pk: ['DTEMDATE', 'company_id'],
     cols: {
       DTEMDATE: 'slab_date',
       DTEMSIIN: 'shift_in',
@@ -711,7 +711,6 @@ export const TABLE_MAP = {
       BTEMOFFD: 'is_off_day',
     },
     addCompany: true,
-    datePk: true,
   },
   ATTND: {
     name: 'attendance',
