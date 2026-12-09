@@ -146,6 +146,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   ],
   projects: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
+    { label: 'Job Board', icon: 'kanban', href: '/job-board' },
     { label: 'Job Cards', icon: 'id-card', href: '/job-cards' },
     { label: 'Print Jobs', icon: 'printer' },
     { label: 'Machines', icon: 'cog' },

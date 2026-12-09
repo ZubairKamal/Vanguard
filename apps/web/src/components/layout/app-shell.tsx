@@ -3,11 +3,12 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Bell, Laptop, Menu, Moon, Sun } from 'lucide-react';
+import { Laptop, Menu, Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 import { useLogout, useMe } from '@/lib/auth';
-import { NOTIFICATION_COUNT, type ModuleId } from '@/lib/ofhms';
+import { type ModuleId } from '@/lib/ofhms';
+import { NotificationBell } from './notification-bell';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -213,12 +214,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <TopModuleTabs active={module} onSelect={setModule} />
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <Button variant="ghost" size="icon" className="relative" aria-label={`Notifications, ${NOTIFICATION_COUNT} unread`}>
-                <Bell />
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
-                  {NOTIFICATION_COUNT}
-                </span>
-              </Button>
+              <NotificationBell />
               <UserMenu name={user.name} username={user.username} />
             </div>
           </div>

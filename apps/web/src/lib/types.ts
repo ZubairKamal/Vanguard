@@ -318,6 +318,7 @@ export interface JobCard {
   vendor_id: number;
   print_job_id: number;
   sales_order_id: number | null;
+  stage: JobStage;
   press_size: string | null;
   bulk_quantity: string | null;
   colors: number | null;
@@ -363,4 +364,57 @@ export interface Invoice {
   created_at: string;
   updated_at: string;
   items?: PipelineLine[];
+}
+
+export type JobStage = 'design' | 'printing' | 'finishing' | 'delivery';
+
+export interface BoardCard {
+  id: number;
+  stage: JobStage;
+  status_id: number | null;
+  job_name: string | null;
+  order_number: string | null;
+  customer_name: string | null;
+  machine: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  bulk_quantity: string | null;
+  impressions: string | null;
+  total_amount: string | null;
+  remarks: string | null;
+  version: number;
+}
+
+export interface DelayReason {
+  id: number;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface JobDelay {
+  id: number;
+  delay_date: string | null;
+  delay_reason_id: number;
+  job_card_id: number | null;
+  machine_id: number;
+  start_date: string | null;
+  end_date: string | null;
+  remarks: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: number;
+}
+
+export interface AppNotification {
+  id: number;
+  company_id: number;
+  type: 'deadline' | 'delayed' | 'low_stock';
+  title: string;
+  body: string | null;
+  entity_type: string | null;
+  entity_id: number | null;
+  dedupe_key: string;
+  read_at: string | null;
+  created_at: string;
 }

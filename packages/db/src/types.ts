@@ -445,6 +445,7 @@ export interface JobCardTable {
   total_amount: string | null;
   remarks: string | null;
   sales_order_id: number | null;
+  stage: Generated<'design' | 'printing' | 'finishing' | 'delivery'>;
   company_id: number;
   status_id: number | null;
   version: Generated<number>;
@@ -518,6 +519,42 @@ export interface MachineTable {
   updated_at: Generated<Date>;
 }
 
+export interface DelayReasonTable {
+  id: Generated<number>;
+  description: string | null;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface JobDelayTable {
+  id: Generated<number>;
+  delay_date: Date | null;
+  delay_reason_id: number;
+  job_card_id: number | null;
+  machine_id: number;
+  start_date: Date | null;
+  end_date: Date | null;
+  remarks: string | null;
+  company_id: number;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface NotificationTable {
+  id: Generated<number>;
+  company_id: number;
+  type: 'deadline' | 'delayed' | 'low_stock';
+  title: string;
+  body: string | null;
+  entity_type: string | null;
+  entity_id: number | null;
+  dedupe_key: string;
+  read_at: Date | null;
+  created_at: Generated<Date>;
+}
+
 // Row shapes as returned by SELECTs (Generated columns resolved to plain types).
 export type CompanyRow = Selectable<CompanyTable>;
 export type ModuleRow = Selectable<ModuleTable>;
@@ -553,6 +590,9 @@ export type UserPrivilegeRow = Selectable<UserPrivilegeTable>;
 export type UserModuleRow = Selectable<UserModuleTable>;
 export type UserLogRow = Selectable<UserLogTable>;
 export type AuthRefreshTokenRow = Selectable<AuthRefreshTokenTable>;
+export type DelayReasonRow = Selectable<DelayReasonTable>;
+export type JobDelayRow = Selectable<JobDelayTable>;
+export type NotificationRow = Selectable<NotificationTable>;
 
 export interface Database {
   companies: CompanyTable;
@@ -589,4 +629,7 @@ export interface Database {
   invoices: InvoiceTable;
   invoice_items: InvoiceItemTable;
   machines: MachineTable;
+  delay_reasons: DelayReasonTable;
+  job_delays: JobDelayTable;
+  notifications: NotificationTable;
 }

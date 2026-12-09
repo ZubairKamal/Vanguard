@@ -29,6 +29,8 @@ import { HealthController } from './health/health.controller';
 import { HealthService } from './health/health.service';
 import { UsersModule } from './users/users.module';
 import { VouchersModule } from './vouchers/vouchers.module';
+import { JobBoardModule } from './job-board/job-board.module';
+import { AlertsModule } from './alerts/alerts.module';
 
 @Module({
   imports: [
@@ -56,6 +58,8 @@ import { VouchersModule } from './vouchers/vouchers.module';
     SuppliesModule,
     StockModule,
     SalesModule,
+    JobBoardModule,
+    AlertsModule,
   ],
   controllers: [AppController, HealthController],
   providers: [
