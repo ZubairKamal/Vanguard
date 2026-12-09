@@ -3,6 +3,7 @@ import { HealthCheck, HealthCheckService, type HealthIndicatorResult } from '@ne
 import { ApiTags } from '@nestjs/swagger';
 
 import { HealthService } from './health.service';
+import { Public } from '../common/decorators';
 
 @ApiTags('health')
 @Controller('health')
@@ -13,6 +14,7 @@ export class HealthController {
   ) {}
 
   @Get()
+  @Public() // liveness/readiness for uptime monitors — reports DB status only
   @HealthCheck()
   check() {
     return this.health.check([

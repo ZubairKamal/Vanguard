@@ -1,0 +1,17 @@
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+.git
+.github
+Design
+Reference
+docs
+backups
+*.log
+.env
+.env.*
+!.env.example
+**/*.spec.ts
+**/*.test.ts

@@ -7,3 +7,8 @@ allowBuilds:
   argon2: true
   '@scarf/scarf': false
   'msgpackr-extract': false
+
+overrides:
+  ws: ^8.23.0
+  postcss: ^8.5.18
+  unzipper: ^0.12.4
