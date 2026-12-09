@@ -39,6 +39,7 @@ import { LoansModule } from './loans/loans.module';
 import { PayrollModule } from './payroll/payroll.module';
 import { ReportsModule } from './reports/reports.module';
 import { WhatsAppModule } from './whatsapp/whatsapp.module';
+import { AssistantModule } from './assistant/assistant.module';
 
 @Module({
   imports: [
@@ -75,6 +76,7 @@ import { WhatsAppModule } from './whatsapp/whatsapp.module';
     LoansModule,
     PayrollModule,
     WhatsAppModule,
+    AssistantModule,
     ReportsModule,
   ],
   controllers: [AppController, HealthController],

@@ -15,6 +15,7 @@ import {
   FileWarning,
   HandCoins,
   MessageCircle,
+  MessageCircleQuestion,
   IdCard,
   Landmark,
   LayoutDashboard,
@@ -87,6 +88,7 @@ export const ICONS: Record<string, LucideIcon> = {
   user: UserRound,
   'hand-coins': HandCoins,
   'message-circle': MessageCircle,
+  'message-circle-question': MessageCircleQuestion,
   file: FileText,
   alert: FileWarning,
 };

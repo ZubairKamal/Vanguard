@@ -11,6 +11,6 @@ import { JobBoardService } from './job-board.service';
   imports: [DatabaseModule, CommonModule, AuthModule],
   controllers: [JobBoardController],
   providers: [JobBoardGateway, JobBoardRepository, JobBoardService],
-  exports: [JobBoardGateway],
+  exports: [JobBoardGateway, JobBoardRepository],
 })
 export class JobBoardModule {}

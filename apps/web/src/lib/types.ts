@@ -651,3 +651,20 @@ export interface WhatsAppMessage {
   created_at: string;
   updated_at: string;
 }
+
+export interface AssistantIntent {
+  id: string;
+  label: string;
+  examples: string[];
+}
+
+export interface AssistantCapabilities {
+  intents: AssistantIntent[];
+}
+
+export interface AssistantAnswer {
+  answer: string;
+  intent: string | null;
+  allowed: boolean;
+  data?: unknown;
+}
