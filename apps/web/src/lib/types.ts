@@ -609,3 +609,45 @@ export interface PayrollDetail {
   entries: PayrollEntryItem[];
   account_name: string | null;
 }
+
+export interface WhatsAppTemplate {
+  id: number;
+  company_id: number;
+  kind: 'payment_reminder' | 'delivery_reminder';
+  name: string;
+  body: string;
+  is_active: boolean;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WhatsAppOptIn {
+  id: number;
+  name: string | null;
+  acronym: string | null;
+  contact: string | null;
+  whatsapp_phone: string | null;
+  whatsapp_opt_in: boolean;
+  status_id: number | null;
+}
+
+export interface WhatsAppMessage {
+  id: number;
+  company_id: number;
+  customer_id: number;
+  template_id: number | null;
+  kind: string;
+  entity_type: string | null;
+  entity_id: number | null;
+  phone: string;
+  body: string;
+  dedupe_key: string;
+  status: 'queued' | 'sending' | 'sent' | 'failed' | 'skipped';
+  attempts: number;
+  last_error: string | null;
+  provider_message_id: string | null;
+  sent_at: string | null;
+  created_at: string;
+  updated_at: string;
+}

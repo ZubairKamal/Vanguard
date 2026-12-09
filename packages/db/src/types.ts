@@ -81,6 +81,8 @@ export interface CustomerTable {
   gst_number: string | null;
   ntn_number: string | null;
   credit_limit: string | null;
+  whatsapp_opt_in: Generated<boolean>;
+  whatsapp_phone: string | null;
   company_id: number;
   status_id: number | null;
   version: Generated<number>;
@@ -731,6 +733,40 @@ export type AuthRefreshTokenRow = Selectable<AuthRefreshTokenTable>;
 export type DelayReasonRow = Selectable<DelayReasonTable>;
 export type JobDelayRow = Selectable<JobDelayTable>;
 export type NotificationRow = Selectable<NotificationTable>;
+export type WhatsAppTemplateRow = Selectable<WhatsAppTemplateTable>;
+export type WhatsAppMessageRow = Selectable<WhatsAppMessageTable>;
+
+export interface WhatsAppTemplateTable {
+  id: Generated<number>;
+  company_id: number;
+  kind: 'payment_reminder' | 'delivery_reminder';
+  name: string;
+  body: string;
+  is_active: Generated<boolean>;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface WhatsAppMessageTable {
+  id: Generated<number>;
+  company_id: number;
+  customer_id: number;
+  template_id: number | null;
+  kind: string;
+  entity_type: string | null;
+  entity_id: number | null;
+  phone: string;
+  body: string;
+  dedupe_key: string;
+  status: Generated<'queued' | 'sending' | 'sent' | 'failed' | 'skipped'>;
+  attempts: Generated<number>;
+  last_error: string | null;
+  provider_message_id: string | null;
+  sent_at: Date | null;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
 export type DepartmentRow = Selectable<DepartmentTable>;
 export type EmployeeTypeRow = Selectable<EmployeeTypeTable>;
 export type EmployeeRow = Selectable<EmployeeTable>;
@@ -787,4 +823,6 @@ export interface Database {
   employee_loans: EmployeeLoanTable;
   payroll_runs: PayrollRunTable;
   payroll_entries: PayrollEntryTable;
+  whatsapp_templates: WhatsAppTemplateTable;
+  whatsapp_messages: WhatsAppMessageTable;
 }

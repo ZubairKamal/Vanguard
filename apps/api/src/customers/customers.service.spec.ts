@@ -33,6 +33,8 @@ const customer: CustomerRow = {
   gst_number: null,
   ntn_number: null,
   credit_limit: null,
+  whatsapp_opt_in: false,
+  whatsapp_phone: null,
   company_id: 1,
   status_id: 10,
   version: 1,

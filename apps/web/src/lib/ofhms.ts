@@ -96,6 +96,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
     { label: 'Challans', icon: 'package-check', href: '/delivery-challans' },
     { label: 'Invoices', icon: 'receipt', href: '/invoices' },
     { label: 'Sales Returns', icon: 'rotate-ccw' },
+    { label: 'WhatsApp Reminders', icon: 'message-circle', href: '/whatsapp' },
     { label: 'Reports', icon: 'bar-chart-3', dividerBefore: true },
   ],
   sales: [
@@ -106,6 +107,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
     { label: 'Challans', icon: 'package-check', href: '/delivery-challans' },
     { label: 'Invoices', icon: 'receipt', href: '/invoices' },
     { label: 'Sales Returns', icon: 'rotate-ccw' },
+    { label: 'WhatsApp Reminders', icon: 'message-circle', href: '/whatsapp' },
     { label: 'Reports', icon: 'bar-chart-3', dividerBefore: true },
   ],
   purchase: [
