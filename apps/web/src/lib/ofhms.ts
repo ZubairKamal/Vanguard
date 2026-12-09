@@ -159,10 +159,7 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
   ],
   reports: [
     { label: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard' },
-    { label: 'Sales Reports', icon: 'trending-up' },
-    { label: 'Inventory Reports', icon: 'boxes' },
-    { label: 'Financial Reports', icon: 'landmark' },
-    { label: 'HR Reports', icon: 'users' },
+    { label: 'All Reports', icon: 'bar-chart-3', href: '/reports' },
   ],
 };
 

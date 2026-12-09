@@ -37,6 +37,7 @@ import { ShiftSlabsModule } from './shift-slabs/shift-slabs.module';
 import { AttendanceModule } from './attendance/attendance.module';
 import { LoansModule } from './loans/loans.module';
 import { PayrollModule } from './payroll/payroll.module';
+import { ReportsModule } from './reports/reports.module';
 
 @Module({
   imports: [
@@ -72,6 +73,7 @@ import { PayrollModule } from './payroll/payroll.module';
     AttendanceModule,
     LoansModule,
     PayrollModule,
+    ReportsModule,
   ],
   controllers: [AppController, HealthController],
   providers: [
