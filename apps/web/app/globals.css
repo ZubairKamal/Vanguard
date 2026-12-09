@@ -28,6 +28,18 @@
   --ring: oklch(0.51 0.21 264);
   --radius: 0.625rem;
 
+  /* OFHMS brand palette (sampled from design/dashboard.png) */
+  --navy: #1b2a4a;
+  --navy-deep: #101d38;
+  --navy-soft: #2c3f6b;
+  --gold-1: #f4d67c;
+  --gold-2: #d9a92f;
+  --gold-3: #b8860b;
+  --app-bg: #eef3fa;
+  --positive: #1f9d55;
+  --negative: #d64545;
+  --info-purple: #7c5cd6;
+
   /* glass surfaces — header and modals only */
   --glass-bg: oklch(1 0 0 / 0.72);
   --glass-border: oklch(1 0 0 / 0.6);
@@ -59,6 +71,18 @@
   --input: oklch(0.3 0.02 264);
   --ring: oklch(0.68 0.16 264);
 
+  /* OFHMS brand palette — dark variant */
+  --navy: #8fa3cc;
+  --navy-deep: #dbe4f5;
+  --navy-soft: #6d84b3;
+  --gold-1: #f4d67c;
+  --gold-2: #d9a92f;
+  --gold-3: #b8860b;
+  --app-bg: #0d1322;
+  --positive: #3ecf7a;
+  --negative: #f0655a;
+  --info-purple: #a98ff0;
+
   --glass-bg: oklch(0.22 0.02 264 / 0.7);
   --glass-border: oklch(1 0 0 / 0.08);
   --glass-shadow: 0 8px 32px oklch(0 0 0 / 0.35);
@@ -85,6 +109,16 @@
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold-1: var(--gold-1);
+  --color-gold-2: var(--gold-2);
+  --color-gold-3: var(--gold-3);
+  --color-app-bg: var(--app-bg);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-info-purple: var(--info-purple);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -100,6 +134,40 @@
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* Dashboard cards: ~70% white, soft border, large radius, soft shadow */
+@utility dash-card {
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in oklab, white 65%, transparent);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgb(15 30 70 / 0.04),
+    0 12px 32px -12px rgb(15 30 70 / 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .dash-card {
+  border-color: rgb(255 255 255 / 0.07);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 12px 32px -12px rgb(0 0 0 / 0.5);
+}
+
+@utility gold-gradient {
+  background-image: linear-gradient(135deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+}
+
+@utility gold-text {
+  background-image: linear-gradient(135deg, var(--gold-1), var(--gold-2) 60%, var(--gold-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility navy-gradient {
+  background-image: linear-gradient(160deg, var(--navy), var(--navy-deep));
 }
 
 html {
