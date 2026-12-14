@@ -13,13 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { AccountSelect } from '@/components/accounting/account-select';
 import { formatAmount } from '@/components/master/master-list';
 
@@ -172,16 +166,13 @@ export default function NewJournalPage() {
                           />
                         </td>
                         <td className="px-3 py-2">
-                          <Select
+                          <Combobox
+                            className="w-32"
                             value={leg.direction}
-                            onValueChange={(v) => setLeg(i, { direction: v as 'debit' | 'credit' })}
-                          >
-                            <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="debit">Debit</SelectItem>
-                              <SelectItem value="credit">Credit</SelectItem>
-                            </SelectContent>
-                          </Select>
+                            onChange={(v) => setLeg(i, { direction: v as 'debit' | 'credit' })}
+                            clearable={false}
+                            options={[{ value: 'debit', label: 'Debit' }, { value: 'credit', label: 'Credit' }]}
+                          />
                         </td>
                         <td className="px-3 py-2">
                           <Input

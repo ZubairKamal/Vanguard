@@ -18,13 +18,7 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { FormField } from '@/components/form-field';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { DocStatusBadge, VOUCHER_TYPE_LABELS } from '@/components/accounting/doc-status';
 import { AccountSelect } from '@/components/accounting/account-select';
 import { WorkflowButtons, allowedActions } from '@/components/accounting/workflow-buttons';
@@ -121,12 +115,7 @@ function VoucherCreate() {
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField control={form.control} name="voucher_type_id" label="Type" required>
                 {({ value, onChange, id }) => (
-                  <Select value={value} onValueChange={onChange}>
-                    <SelectTrigger id={id}><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {TYPE_OPTIONS.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <Combobox id={id} value={value} onChange={onChange} clearable={false} options={TYPE_OPTIONS.map((o) => ({ value: o.value, label: o.label }))} />
                 )}
               </FormField>
               <FormField control={form.control} name="voucher_date" label="Date" required>

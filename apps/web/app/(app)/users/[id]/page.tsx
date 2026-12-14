@@ -15,13 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import {
   Table,
   TableBody,
@@ -203,12 +197,14 @@ export default function EditUserPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium" htmlFor="pu-status">Account status</label>
-                  <Select value={status} onValueChange={(v) => void setStatus(v)} disabled={!canEdit || userId === user?.id}>
-                    <SelectTrigger id="pu-status"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      {ACCOUNT_STATUSES.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <Combobox
+                    id="pu-status"
+                    value={status}
+                    onChange={(v) => void setStatus(v)}
+                    disabled={!canEdit || userId === user?.id}
+                    clearable={false}
+                    options={ACCOUNT_STATUSES.map((s) => ({ value: s.id, label: s.label }))}
+                  />
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 border-t pt-4">
@@ -241,18 +237,13 @@ export default function EditUserPage() {
               <CardDescription>Permissions come from direct grants + assigned roles + overrides</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Select
+              <Combobox
                 value=""
-                onValueChange={(v) => setRoleIds([...roleIds, Number(v)])}
+                onChange={(v) => setRoleIds([...roleIds, Number(v)])}
                 disabled={!canEdit}
-              >
-                <SelectTrigger aria-label="Add role"><SelectValue placeholder="Add a role…" /></SelectTrigger>
-                <SelectContent>
-                  {(allRoles ?? []).filter((r) => !roleIds.includes(r.id)).map((r) => (
-                    <SelectItem key={r.id} value={String(r.id)}>{r.name}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                placeholder="Search a role to add…"
+                options={(allRoles ?? []).filter((r) => !roleIds.includes(r.id)).map((r) => ({ value: String(r.id), label: r.name }))}
+              />
               {roleIds.length > 0 && (
                 <div className="flex flex-wrap gap-1">
                   {roleIds.map((rid) => (

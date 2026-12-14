@@ -13,15 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-
-const NONE = '__none';
+import { Combobox } from '@/components/ui/combobox';
 
 /** Movement form: exactly one of item/supply, direction in|out, qty > 0. */
 export default function NewMovementPage() {
@@ -123,35 +115,30 @@ export default function NewMovementPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Stock type</span>
-                <Select value={kind} onValueChange={(v) => { setKind(v as 'item' | 'supply'); setTargetId(''); }}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="item">Item</SelectItem>
-                    <SelectItem value="supply">Supply</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={kind}
+                  onChange={(v) => { setKind(v as 'item' | 'supply'); setTargetId(''); }}
+                  clearable={false}
+                  options={[{ value: 'item', label: 'Item' }, { value: 'supply', label: 'Supply' }]}
+                />
               </label>
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">{kind === 'item' ? 'Item' : 'Supply'}</span>
-                <Select value={targetId || NONE} onValueChange={(v) => setTargetId(v === NONE ? '' : v)}>
-                  <SelectTrigger><SelectValue placeholder="Select…" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={NONE}>— Select —</SelectItem>
-                    {options.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={targetId}
+                  onChange={setTargetId}
+                  placeholder={`Search ${kind === 'item' ? 'item' : 'supply'}…`}
+                  options={options}
+                />
               </label>
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Direction</span>
-                <Select value={direction} onValueChange={(v) => setDirection(v as 'in' | 'out')}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="in">In (receipt)</SelectItem>
-                    <SelectItem value="out">Out (issue)</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={direction}
+                  onChange={(v) => setDirection(v as 'in' | 'out')}
+                  clearable={false}
+                  options={[{ value: 'in', label: 'In (receipt)' }, { value: 'out', label: 'Out (issue)' }]}
+                />
               </label>
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Quantity</span>

@@ -21,13 +21,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -217,18 +211,13 @@ export default function JobBoardPage() {
           <div className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="delay-reason">Reason</Label>
-              <Select value={reasonId} onValueChange={setReasonId}>
-                <SelectTrigger id="delay-reason">
-                  <SelectValue placeholder="Select a reason" />
-                </SelectTrigger>
-                <SelectContent>
-                  {(reasons.data ?? []).map((r) => (
-                    <SelectItem key={r.id} value={String(r.id)}>
-                      {r.description}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                id="delay-reason"
+                value={reasonId}
+                onChange={setReasonId}
+                placeholder="Search a reason…"
+                options={(reasons.data ?? []).map((r) => ({ value: String(r.id), label: r.description ?? `Reason #${r.id}` }))}
+              />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">

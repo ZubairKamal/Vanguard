@@ -12,15 +12,8 @@ import type { CustomerItem, ItemItem, Paginated, Quotation } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 
-const NONE = '__none';
 
 interface Line {
   item_id: string;
@@ -112,17 +105,15 @@ export default function NewQuotationPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Customer</span>
-                <Select value={customerId || NONE} onValueChange={(v) => setCustomerId(v === NONE ? '' : v)}>
-                  <SelectTrigger><SelectValue placeholder="Select customer…" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={NONE}>— Select —</SelectItem>
-                    {(customers.data?.data ?? []).map((c) => (
-                      <SelectItem key={c.id} value={String(c.id)}>
-                        #{c.id} — {c.name ?? c.acronym ?? 'Customer'}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={customerId}
+                  onChange={setCustomerId}
+                  placeholder="Search customer…"
+                  options={(customers.data?.data ?? []).map((c) => ({
+                    value: String(c.id),
+                    label: `#${c.id} — ${c.name ?? c.acronym ?? 'Customer'}`,
+                  }))}
+                />
               </label>
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Payment terms (days)</span>
@@ -147,17 +138,15 @@ export default function NewQuotationPage() {
                   <div key={i} className="grid grid-cols-[1fr_90px_110px_1fr_36px] items-end gap-2">
                     <label className="space-y-1 text-xs">
                       <span className="text-muted-foreground">Item</span>
-                      <Select value={l.item_id || NONE} onValueChange={(v) => setLine(i, { item_id: v === NONE ? '' : v })}>
-                        <SelectTrigger><SelectValue placeholder="Item…" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value={NONE}>—</SelectItem>
-                          {(items.data?.data ?? []).map((it) => (
-                            <SelectItem key={it.id} value={String(it.id)}>
-                              #{it.id} {it.type ?? ''} {it.size ?? ''}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <Combobox
+                        value={l.item_id}
+                        onChange={(v) => setLine(i, { item_id: v })}
+                        placeholder="Search item…"
+                        options={(items.data?.data ?? []).map((it) => ({
+                          value: String(it.id),
+                          label: `#${it.id} ${it.type ?? ''} ${it.size ?? ''}`,
+                        }))}
+                      />
                     </label>
                     <label className="space-y-1 text-xs">
                       <span className="text-muted-foreground">Qty</span>

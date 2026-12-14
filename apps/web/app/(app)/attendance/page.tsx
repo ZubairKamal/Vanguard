@@ -9,9 +9,7 @@ import type { AttendanceItem, EmployeeItem, Paginated } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
@@ -81,14 +79,13 @@ export default function AttendancePage() {
         <CardContent className="flex flex-wrap items-end gap-3">
           <label className="space-y-1 text-sm">
             <span className="text-muted-foreground">Employee</span>
-            <Select value={punchEmp} onValueChange={setPunchEmp}>
-              <SelectTrigger className="w-56"><SelectValue placeholder="Select employee" /></SelectTrigger>
-              <SelectContent>
-                {empOptions.map((e) => (
-                  <SelectItem key={e.id} value={String(e.id)}>{e.name} ({e.acronym})</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Combobox
+              className="w-56"
+              value={punchEmp}
+              onChange={setPunchEmp}
+              placeholder="Search employee…"
+              options={empOptions.map((e) => ({ value: String(e.id), label: `${e.name ?? ''} (${e.acronym ?? ''})`, hint: e.acronym ?? undefined }))}
+            />
           </label>
           <label className="space-y-1 text-sm">
             <span className="text-muted-foreground">Punch time</span>
@@ -96,12 +93,12 @@ export default function AttendancePage() {
           </label>
           <label className="space-y-1 text-sm">
             <span className="text-muted-foreground">Type</span>
-            <Select value={punchType} onValueChange={setPunchType}>
-              <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {PUNCH_TYPES.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}
-              </SelectContent>
-            </Select>
+            <Combobox
+              className="w-40"
+              value={punchType}
+              onChange={setPunchType}
+              options={PUNCH_TYPES}
+            />
           </label>
           <Button onClick={() => punch.mutate()} disabled={!punchEmp || !punchTime || punch.isPending}>
             Punch
@@ -116,13 +113,17 @@ export default function AttendancePage() {
             <CardDescription>Filtered by employee and date range</CardDescription>
           </div>
           <div className="flex items-end gap-2">
-            <Select value={employeeId || '__all'} onValueChange={(v) => setEmployeeId(v === '__all' ? '' : v)}>
-              <SelectTrigger className="w-48"><SelectValue placeholder="All employees" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="__all">All employees</SelectItem>
-                {empOptions.map((e) => <SelectItem key={e.id} value={String(e.id)}>{e.name}</SelectItem>)}
-              </SelectContent>
-            </Select>
+            <Combobox
+              className="w-56"
+              value={employeeId}
+              onChange={setEmployeeId}
+              placeholder="All employees"
+              clearable={false}
+              options={[
+                { value: '', label: 'All employees' },
+                ...empOptions.map((e) => ({ value: String(e.id), label: e.name ?? `#${e.id}`, hint: e.acronym ?? undefined })),
+              ]}
+            />
             <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" />
             <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-40" />
           </div>

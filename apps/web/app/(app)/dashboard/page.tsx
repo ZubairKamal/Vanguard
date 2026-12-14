@@ -2,17 +2,10 @@
 
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { CalendarDays } from 'lucide-react';
 
 import { getKpis } from '@/lib/ofhms';
 import { useMe } from '@/lib/auth';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { KpiCard } from '@/components/ofhms/kpi-card';
 import { SalesChart } from '@/components/ofhms/sales-chart';
 import { GaugeCard } from '@/components/ofhms/gauge-card';
@@ -53,19 +46,13 @@ export default function DashboardPage() {
             Here&apos;s what&apos;s happening across your business today.
           </p>
         </div>
-        <Select value={range} onValueChange={setRange}>
-          <SelectTrigger className="w-40" aria-label="Date range">
-            <CalendarDays className="h-4 w-4 text-muted-foreground" aria-hidden />
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {RANGES.map((r) => (
-              <SelectItem key={r} value={r}>
-                {r}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <Combobox
+          className="w-44"
+          value={range}
+          onChange={setRange}
+          clearable={false}
+          options={RANGES.map((r) => ({ value: r, label: r }))}
+        />
       </div>
 
       {/* Row 1: KPI cards */}

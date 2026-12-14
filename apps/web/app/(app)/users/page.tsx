@@ -33,13 +33,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import {
   Table,
   TableBody,
@@ -175,16 +169,20 @@ export default function UsersPage() {
               aria-label="Search users"
             />
           </div>
-          <Select value={statusFilter || 'all'} onValueChange={(v) => { setStatusFilter(v === 'all' ? '' : v); setPage(1); }}>
-            <SelectTrigger className="w-36"><SelectValue placeholder="Status" /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All statuses</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="inactive">Inactive</SelectItem>
-              <SelectItem value="suspended">Suspended</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-            </SelectContent>
-          </Select>
+          <Combobox
+            className="w-40"
+            value={statusFilter || 'all'}
+            onChange={(v) => { setStatusFilter(v === 'all' ? '' : v); setPage(1); }}
+            clearable={false}
+            placeholder="Status"
+            options={[
+              { value: 'all', label: 'All statuses' },
+              { value: 'active', label: 'Active' },
+              { value: 'inactive', label: 'Inactive' },
+              { value: 'suspended', label: 'Suspended' },
+              { value: 'pending', label: 'Pending' },
+            ]}
+          />
           {canAdd && (
             <Button onClick={() => setCreateOpen(true)}>
               <Plus /> New user
@@ -350,17 +348,13 @@ export default function UsersPage() {
               </div>
               <div>
                 <label className="text-sm font-medium" htmlFor="nu-roles">Roles</label>
-                <Select
+                <Combobox
+                  id="nu-roles"
                   value=""
-                  onValueChange={(v) => setForm({ ...form, roleIds: [...form.roleIds, Number(v)] })}
-                >
-                  <SelectTrigger id="nu-roles"><SelectValue placeholder="Add a role…" /></SelectTrigger>
-                  <SelectContent>
-                    {(roles ?? []).filter((r) => !form.roleIds.includes(r.id)).map((r) => (
-                      <SelectItem key={r.id} value={String(r.id)}>{r.name}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  onChange={(v) => setForm({ ...form, roleIds: [...form.roleIds, Number(v)] })}
+                  placeholder="Search a role to add…"
+                  options={(roles ?? []).filter((r) => !form.roleIds.includes(r.id)).map((r) => ({ value: String(r.id), label: r.name }))}
+                />
                 {form.roleIds.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
                     {form.roleIds.map((rid) => (

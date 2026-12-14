@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
+import { Combobox } from '@/components/ui/combobox';
 import {
   Table,
   TableBody,
@@ -254,19 +255,14 @@ function MessagesCard() {
           <CardDescription>Every reminder ever queued — deduplicated per document and date.</CardDescription>
         </div>
         <div className="flex items-center gap-2">
-          <select
-            className="h-9 rounded-md border bg-background px-2 text-sm"
+          <Combobox
+            className="w-36"
             value={status}
-            onChange={(e) => setStatus(e.target.value)}
+            onChange={setStatus}
+            placeholder="All statuses"
             aria-label="Filter by status"
-          >
-            <option value="">All statuses</option>
-            {['queued', 'sending', 'sent', 'failed', 'skipped'].map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+            options={['queued', 'sending', 'sent', 'failed', 'skipped'].map((s) => ({ value: s, label: s }))}
+          />
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
             <RefreshCw className={isFetching ? 'animate-spin' : ''} /> Refresh
           </Button>

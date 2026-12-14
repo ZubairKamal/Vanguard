@@ -15,13 +15,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { FormField } from '@/components/form-field';
 
 export interface MasterField {
@@ -211,21 +205,15 @@ export function MasterForm({
         }
         if (f.type === 'select') {
           return (
-            <Select value={value as string} onValueChange={onChange}>
-              <SelectTrigger id={id} aria-label={f.label} aria-invalid={invalid}>
-                <SelectValue placeholder={f.placeholder ?? 'Select…'} />
-              </SelectTrigger>
-              <SelectContent>
-                {f.nullable && (
-                  <SelectItem value={NULL_OPTION}>—</SelectItem>
-                )}
-                {fieldOptions(f).map((o) => (
-                  <SelectItem key={o.value} value={o.value}>
-                    {o.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Combobox
+              id={id}
+              value={value === NULL_OPTION ? '' : (value as string)}
+              onChange={onChange}
+              clearable={f.nullable !== false}
+              placeholder={f.placeholder ?? 'Search…'}
+              aria-invalid={invalid}
+              options={fieldOptions(f)}
+            />
           );
         }
         return (

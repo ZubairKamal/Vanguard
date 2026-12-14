@@ -12,13 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import { DocStatusBadge } from '@/components/accounting/doc-status';
 import { DocLines } from '@/components/pipeline/doc-lines';
 import { ConvertButton } from '@/components/pipeline/convert-button';
@@ -29,7 +23,6 @@ interface MachineOption {
   name: string | null;
 }
 
-const NONE = '__none';
 
 export default function SalesOrderDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -117,27 +110,27 @@ export default function SalesOrderDetailPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Machine</span>
-                <Select value={machineId || NONE} onValueChange={(v) => setMachineId(v === NONE ? '' : v)}>
-                  <SelectTrigger><SelectValue placeholder="Select…" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={NONE}>—</SelectItem>
-                    {(machines.data?.data ?? []).map((m) => (
-                      <SelectItem key={m.id} value={String(m.id)}>{m.acronym ?? `#${m.id}`} — {m.name}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={machineId}
+                  onChange={setMachineId}
+                  placeholder="Search machine…"
+                  options={(machines.data?.data ?? []).map((m) => ({
+                    value: String(m.id),
+                    label: `${m.acronym ?? `#${m.id}`} — ${m.name}`,
+                  }))}
+                />
               </label>
               <label className="space-y-1.5 text-sm">
                 <span className="font-medium">Vendor</span>
-                <Select value={vendorId || NONE} onValueChange={(v) => setVendorId(v === NONE ? '' : v)}>
-                  <SelectTrigger><SelectValue placeholder="Select…" /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={NONE}>—</SelectItem>
-                    {(vendors.data?.data ?? []).map((v) => (
-                      <SelectItem key={v.id} value={String(v.id)}>#{v.id} — {v.name ?? v.acronym}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  value={vendorId}
+                  onChange={setVendorId}
+                  placeholder="Search vendor…"
+                  options={(vendors.data?.data ?? []).map((v) => ({
+                    value: String(v.id),
+                    label: `#${v.id} — ${v.name ?? v.acronym}`,
+                  }))}
+                />
               </label>
               <div className="grid grid-cols-3 gap-2">
                 <label className="space-y-1.5 text-sm">

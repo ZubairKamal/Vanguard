@@ -4,15 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { apiFetch } from '@/lib/api';
 import type { AccountItem, Paginated } from '@/lib/types';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-
-const NONE = '__none';
+import { Combobox, type ComboboxOption } from '@/components/ui/combobox';
 
 /** Loads chart-of-accounts options once (shared React Query cache). */
 export function useAccountOptions() {
@@ -28,27 +20,30 @@ interface AccountSelectProps {
   onChange: (value: string) => void;
   /** Field id for label association. */
   id?: string;
-  /** Allow clearing the selection (submits null). */
+  /** Allow clearing the selection (submits null/''). */
   nullable?: boolean;
   disabled?: boolean;
 }
 
-/** Account picker fed by GET /accounts — submits the account id as a string. */
+/** Account picker fed by GET /accounts — searchable; submits the account id. */
 export function AccountSelect({ value, onChange, id, nullable, disabled }: AccountSelectProps) {
   const { data, isPending } = useAccountOptions();
+  const options: ComboboxOption[] = [
+    ...(nullable ? [{ value: '', label: '— None —' }] : []),
+    ...(data?.data ?? []).map((a) => ({
+      value: String(a.id),
+      label: `${a.id} — ${a.name ?? 'Unnamed'}`,
+    })),
+  ];
   return (
-    <Select value={value || NONE} onValueChange={(v) => onChange(v === NONE ? '' : v)} disabled={disabled || isPending}>
-      <SelectTrigger id={id}>
-        <SelectValue placeholder={isPending ? 'Loading accounts…' : 'Select account'} />
-      </SelectTrigger>
-      <SelectContent>
-        {nullable && <SelectItem value={NONE}>— None —</SelectItem>}
-        {(data?.data ?? []).map((a) => (
-          <SelectItem key={a.id} value={String(a.id)}>
-            {a.id} — {a.name ?? 'Unnamed'}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <Combobox
+      id={id}
+      value={value}
+      onChange={onChange}
+      options={options}
+      placeholder={isPending ? 'Loading accounts…' : 'Search accounts…'}
+      disabled={disabled || isPending}
+      clearable={nullable}
+    />
   );
 }

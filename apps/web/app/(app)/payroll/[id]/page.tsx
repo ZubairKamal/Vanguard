@@ -11,9 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from '@/components/ui/select';
+import { Combobox } from '@/components/ui/combobox';
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
@@ -107,14 +105,13 @@ export default function PayrollDetailPage() {
           <CardContent className="flex flex-wrap items-end gap-3">
             <label className="space-y-1 text-sm">
               <span className="text-muted-foreground">Pay from account</span>
-              <Select value={accountId} onValueChange={setAccountId}>
-                <SelectTrigger className="w-56"><SelectValue placeholder="Cash / bank…" /></SelectTrigger>
-                <SelectContent>
-                  {cashAccounts.map((a) => (
-                    <SelectItem key={a.id} value={String(a.id)}>{a.name} ({a.id})</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                className="w-64"
+                value={accountId}
+                onChange={setAccountId}
+                placeholder="Search cash / bank…"
+                options={cashAccounts.map((a) => ({ value: String(a.id), label: `${a.name} (${a.id})` }))}
+              />
             </label>
             <label className="space-y-1 text-sm">
               <span className="text-muted-foreground">Pay date</span>
