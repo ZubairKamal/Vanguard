@@ -34,6 +34,8 @@ export interface ObjectTable {
   node_type: number | null;
   node_description: string | null;
   sort_order: number | null;
+  parent_id: number | null;
+  icon: string | null;
   status_id: number | null;
   created_at: Generated<Date>;
   updated_at: Generated<Date>;
@@ -293,8 +295,66 @@ export interface UserTable {
   failed_login_attempts: Generated<number>;
   locked_until: Date | null;
   last_login_at: Date | null;
+  email: string | null;
+  phone: string | null;
+  force_password_reset: Generated<boolean>;
+  password_changed_at: Date | null;
+  totp_secret: string | null;
+  totp_enabled: Generated<boolean>;
+  account_status: Generated<string>;
+  avatar: string | null;
   created_at: Generated<Date>;
   updated_at: Generated<Date>;
+}
+
+export interface RoleTable {
+  id: Generated<number>;
+  company_id: number;
+  name: string;
+  slug: string;
+  description: string | null;
+  is_system: Generated<boolean>;
+  status_id: number | null;
+  version: Generated<number>;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface UserRoleTable {
+  user_id: number;
+  role_id: number;
+  company_id: number;
+}
+
+export interface RolePermissionTable {
+  role_id: number;
+  object_id: number;
+  can_view: Generated<boolean>;
+  can_add: Generated<boolean>;
+  can_edit: Generated<boolean>;
+  can_delete: Generated<boolean>;
+  can_export: Generated<boolean>;
+  can_approve: Generated<boolean>;
+}
+
+export interface UserPermissionOverrideTable {
+  user_id: number;
+  object_id: number;
+  company_id: number;
+  can_view: boolean | null;
+  can_add: boolean | null;
+  can_edit: boolean | null;
+  can_delete: boolean | null;
+  can_export: boolean | null;
+  can_approve: boolean | null;
+}
+
+export interface PasswordHistoryTable {
+  id: Generated<number>;
+  user_id: number;
+  company_id: number;
+  password_hash: string;
+  created_at: Generated<Date>;
 }
 
 export interface UserPrivilegeTable {
@@ -775,6 +835,11 @@ export type AttendanceRow = Selectable<AttendanceTable>;
 export type EmployeeLoanRow = Selectable<EmployeeLoanTable>;
 export type PayrollRunRow = Selectable<PayrollRunTable>;
 export type PayrollEntryRow = Selectable<PayrollEntryTable>;
+export type RoleRow = Selectable<RoleTable>;
+export type UserRoleRow = Selectable<UserRoleTable>;
+export type RolePermissionRow = Selectable<RolePermissionTable>;
+export type UserPermissionOverrideRow = Selectable<UserPermissionOverrideTable>;
+export type PasswordHistoryRow = Selectable<PasswordHistoryTable>;
 
 export interface Database {
   companies: CompanyTable;
@@ -825,4 +890,9 @@ export interface Database {
   payroll_entries: PayrollEntryTable;
   whatsapp_templates: WhatsAppTemplateTable;
   whatsapp_messages: WhatsAppMessageTable;
+  roles: RoleTable;
+  user_roles: UserRoleTable;
+  role_permissions: RolePermissionTable;
+  user_permission_overrides: UserPermissionOverrideTable;
+  password_history: PasswordHistoryTable;
 }

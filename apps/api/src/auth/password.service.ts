@@ -32,3 +32,22 @@ export class PasswordService {
     return a.length === b.length && timingSafeEqual(a, b);
   }
 }
+
+export const PASSWORD_POLICY = {
+  minLength: 8,
+  /** how many previous passwords may not be reused */
+  historySize: 5,
+  /** days before a password must be changed (0 = never expires) */
+  maxAgeDays: 90,
+} as const;
+
+/** Returns an error message, or null when the password satisfies policy. */
+export function validatePasswordPolicy(plain: string): string | null {
+  if (!plain || plain.length < PASSWORD_POLICY.minLength) {
+    return `Password must be at least ${PASSWORD_POLICY.minLength} characters`;
+  }
+  if (!/[a-z]/.test(plain) || !/[A-Z]/.test(plain) || !/\d/.test(plain)) {
+    return 'Password must contain upper case, lower case and a digit';
+  }
+  return null;
+}

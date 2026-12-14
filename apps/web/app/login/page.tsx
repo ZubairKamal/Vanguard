@@ -15,6 +15,7 @@ const schema = z.object({
   username: z.string().min(1, 'Username is required'),
   password: z.string().min(1, 'Password is required'),
   companyId: z.number().int().positive('Company id must be a positive number'),
+  totpCode: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -23,10 +24,12 @@ export default function LoginPage() {
   const login = useLogin();
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { username: '', password: '', companyId: 1 },
+    defaultValues: { username: '', password: '', companyId: 1, totpCode: '' },
   });
 
-  const onSubmit = form.handleSubmit((values) => login.mutate(values));
+  const onSubmit = form.handleSubmit((values) =>
+    login.mutate({ ...values, totpCode: values.totpCode || undefined }),
+  );
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -90,6 +93,22 @@ export default function LoginPage() {
                     onChange={(e) => onChange(e.target.value === '' ? Number.NaN : Number(e.target.value))}
                     onBlur={onBlur}
                     aria-invalid={invalid}
+                  />
+                )}
+              </FormField>
+
+              <FormField control={form.control} name="totpCode" label="Authenticator code (if 2FA enabled)">
+                {({ value, onChange, onBlur, name, ref, id }) => (
+                  <Input
+                    id={id}
+                    ref={ref}
+                    name={name}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    placeholder="000000"
+                    value={(value as string) ?? ''}
+                    onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    onBlur={onBlur}
                   />
                 )}
               </FormField>

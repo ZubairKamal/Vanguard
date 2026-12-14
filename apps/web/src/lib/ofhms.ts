@@ -167,6 +167,10 @@ const SIDEBAR_MENUS: Record<ModuleId, SidebarItem[]> = {
 };
 
 const SETTINGS_ITEMS: SidebarItem[] = [
+  { label: 'User Management', icon: 'users', href: '/users' },
+  { label: 'Roles & Permissions', icon: 'shield-check', href: '/roles' },
+  { label: 'Audit Logs', icon: 'scroll-text', href: '/audit-logs' },
+  { label: 'My Security', icon: 'key-round', href: '/profile' },
   { label: 'Settings', icon: 'settings' },
   { label: 'Help & Support', icon: 'life-buoy' },
 ];

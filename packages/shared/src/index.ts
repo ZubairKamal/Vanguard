@@ -55,6 +55,8 @@ export interface AuthUser {
   name: string | null;
   companyId: number;
   userTypeId: number | null;
+  mustChangePassword?: boolean;
+  totpEnabled?: boolean;
 }
 
 export interface AuthTokens {

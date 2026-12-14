@@ -116,4 +116,85 @@ export class AuthStore {
       .where('revoked_at', 'is', null)
       .execute();
   }
+
+  // ---- sessions ---------------------------------------------------------------
+
+  /** Active (non-revoked, unexpired) sessions for a user — one row per device/login. */
+  listSessions(userId: number) {
+    return this.db
+      .selectFrom('auth_refresh_tokens')
+      .select(['id', 'ip', 'user_agent', 'family_id', 'created_at', 'expires_at'])
+      .where('user_id', '=', userId)
+      .where('revoked_at', 'is', null)
+      .where('expires_at', '>', new Date())
+      .orderBy('created_at', 'desc')
+      .execute();
+  }
+
+  async revokeSession(id: string, userId: number): Promise<boolean> {
+    const res = await this.db
+      .updateTable('auth_refresh_tokens')
+      .set({ revoked_at: new Date(), updated_at: new Date() })
+      .where('id', '=', id)
+      .where('user_id', '=', userId)
+      .where('revoked_at', 'is', null)
+      .executeTakeFirst();
+    return Number(res.numUpdatedRows) > 0;
+  }
+
+  /** Force-logout: revoke every live session for a user (suspend/deactivate). */
+  async revokeAllSessions(userId: number): Promise<number> {
+    const res = await this.db
+      .updateTable('auth_refresh_tokens')
+      .set({ revoked_at: new Date(), updated_at: new Date() })
+      .where('user_id', '=', userId)
+      .where('revoked_at', 'is', null)
+      .executeTakeFirst();
+    return Number(res.numUpdatedRows);
+  }
+
+  // ---- password policy ----------------------------------------------------------
+
+  async recordPasswordHistory(userId: number, companyId: number, passwordHash: string): Promise<void> {
+    await this.db
+      .insertInto('password_history')
+      .values({ user_id: userId, company_id: companyId, password_hash: passwordHash })
+      .execute();
+  }
+
+  /** Most recent N historical hashes (newest first). */
+  async recentPasswordHashes(userId: number, limit: number): Promise<string[]> {
+    const rows = await this.db
+      .selectFrom('password_history')
+      .select('password_hash')
+      .where('user_id', '=', userId)
+      .orderBy('created_at', 'desc')
+      .limit(limit)
+      .execute();
+    return rows.map((r) => r.password_hash);
+  }
+
+  async setTotpSecret(userId: number, secret: string | null, enabled: boolean): Promise<void> {
+    await this.db
+      .updateTable('users')
+      .set({ totp_secret: secret, totp_enabled: enabled, version: sql`version + 1`, updated_at: new Date() })
+      .where('id', '=', userId)
+      .execute();
+  }
+
+  async updatePassword(userId: number, passwordHash: string): Promise<void> {
+    await this.db
+      .updateTable('users')
+      .set({
+        password_hash: passwordHash,
+        force_password_reset: false,
+        password_changed_at: new Date(),
+        failed_login_attempts: 0,
+        locked_until: null,
+        version: sql`version + 1`,
+        updated_at: new Date(),
+      })
+      .where('id', '=', userId)
+      .execute();
+  }
 }

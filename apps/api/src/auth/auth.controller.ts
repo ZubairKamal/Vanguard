@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  Param,
   Post,
   Req,
   Res,
@@ -14,7 +16,9 @@ import type { Request, Response } from 'express';
 import type { AuthUser } from '@vanguard/shared';
 
 import { AuthService, type LoginDto } from './auth.service';
+import { PermissionService } from './permission.service';
 import { CurrentUser, Public } from '../common/decorators';
+import type { AuthPrincipal } from '../common/decorators';
 
 const ACCESS_COOKIE = 'vanguard_at';
 const REFRESH_COOKIE = 'vanguard_rt';
@@ -26,6 +30,7 @@ const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
+    private readonly permissions: PermissionService,
     private readonly config: ConfigService,
   ) {}
 
@@ -95,6 +100,60 @@ export class AuthController {
   @Get('me')
   me(@CurrentUser() user: AuthUser) {
     return { user };
+  }
+
+  /** Effective permission summary + menu tree for the logged-in user. */
+  @Get('me/permissions')
+  async myPermissions(@CurrentUser() user: AuthPrincipal) {
+    return this.permissions.summaryForUser(user);
+  }
+
+  // ---- password / 2FA / sessions ----------------------------------------------
+
+  @Post('change-password')
+  async changePassword(
+    @CurrentUser() user: AuthPrincipal,
+    @Body() body: { currentPassword?: string; newPassword?: string },
+  ) {
+    if (!body?.currentPassword || !body?.newPassword) {
+      throw new UnauthorizedException('currentPassword and newPassword are required');
+    }
+    await this.auth.changePassword(user, body.currentPassword, body.newPassword);
+    return { success: true };
+  }
+
+  @Post('2fa/setup')
+  setup2fa(@CurrentUser() user: AuthPrincipal) {
+    return this.auth.setup2fa(user);
+  }
+
+  @Post('2fa/enable')
+  enable2fa(@CurrentUser() user: AuthPrincipal, @Body() body: { code?: string }) {
+    if (!body?.code) throw new UnauthorizedException('code is required');
+    return this.auth.enable2fa(user, body.code);
+  }
+
+  @Post('2fa/disable')
+  disable2fa(@CurrentUser() user: AuthPrincipal, @Body() body: { code?: string }) {
+    if (!body?.code) throw new UnauthorizedException('code is required');
+    return this.auth.disable2fa(user, body.code);
+  }
+
+  @Get('sessions')
+  sessions(@CurrentUser() user: AuthPrincipal) {
+    return this.auth.sessions(user.id);
+  }
+
+  @Delete('sessions/:id')
+  async revokeSession(@CurrentUser() user: AuthPrincipal, @Param('id') id: string) {
+    await this.auth.revokeSession(user.id, id);
+    return { success: true };
+  }
+
+  @Post('sessions/revoke-all')
+  async revokeAllSessions(@CurrentUser() user: AuthPrincipal) {
+    const count = await this.auth.revokeAllSessions(user.id);
+    return { revoked: count };
   }
 
   private readCookie(req: Request, name: string): string | undefined {

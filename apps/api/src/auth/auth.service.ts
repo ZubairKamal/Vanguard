@@ -10,13 +10,16 @@ import type { UserRow } from '@vanguard/db';
 
 import { AuditService } from '../common/audit.service';
 import { AuthStore } from './auth.store';
-import { PasswordService } from './password.service';
+import { PASSWORD_POLICY, PasswordService, validatePasswordPolicy } from './password.service';
 import { TokenService } from './token.service';
+import { generateTotpSecret, otpauthUrl, verifyTotp } from './totp';
+import type { AuthPrincipal } from '../common/decorators';
 
 export interface LoginDto {
   username: string;
   password: string;
   companyId: number;
+  totpCode?: string;
 }
 
 export interface AuthResult {
@@ -28,9 +31,22 @@ export interface AuthResult {
 const OBJECT_USERS = 140; // objects.id for USERS (audit FK)
 const OP_LOGIN = 9; // operations.id Login
 const OP_LOGOUT = 10; // operations.id Logout
+const OP_EDIT = 3; // operations.id Edit
 
 function isActive(user: UserRow): boolean {
-  return user.status_id !== 40 && !(user.locked_until && user.locked_until > new Date());
+  return (
+    user.account_status === 'active' &&
+    user.status_id !== 40 &&
+    !(user.locked_until && user.locked_until > new Date())
+  );
+}
+
+/** True when the password is expired or a reset was forced. */
+export function passwordExpired(user: UserRow): boolean {
+  if (user.force_password_reset) return true;
+  if (!user.password_changed_at || PASSWORD_POLICY.maxAgeDays <= 0) return false;
+  const ageMs = Date.now() - new Date(user.password_changed_at).getTime();
+  return ageMs > PASSWORD_POLICY.maxAgeDays * 86_400_000;
 }
 
 function clientMeta(req?: Request): { ip: string | null; userAgent: string | null } {
@@ -68,6 +84,14 @@ export class AuthService {
       throw new UnauthorizedException('Invalid username or password');
     }
 
+    // TOTP second factor — a valid code is required when enabled.
+    if (user.totp_enabled && user.totp_secret) {
+      if (!dto.totpCode || !verifyTotp(user.totp_secret, dto.totpCode)) {
+        await this.auditLogin(user, 'failed');
+        throw new UnauthorizedException('Invalid or missing authenticator code');
+      }
+    }
+
     await this.store.recordLoginSuccess(user.id);
     const issued = await this.tokens.issueTokens(user);
     await this.store.createRefreshToken({
@@ -79,7 +103,87 @@ export class AuthService {
       ...clientMeta(req),
     });
     await this.auditLogin(user, 'success');
-    return { user: this.tokens.toAuthUser(user), ...issued };
+    const authUser = this.tokens.toAuthUser(user);
+    return {
+      user: { ...authUser, mustChangePassword: passwordExpired(user) },
+      ...issued,
+    };
+  }
+
+  /** Self-service password change: verifies current, enforces policy + history. */
+  async changePassword(principal: AuthPrincipal, current: string, next: string): Promise<void> {
+    const policyError = validatePasswordPolicy(next);
+    if (policyError) throw new BadRequestException(policyError);
+    const user = await this.store.findUserById(principal.id);
+    if (!user?.password_hash) throw new UnauthorizedException('Account unavailable');
+    if (!(await this.passwords.verify(user.password_hash, current))) {
+      throw new UnauthorizedException('Current password is incorrect');
+    }
+    // Reuse prevention: candidate must differ from current + last N hashes.
+    const history = await this.store.recentPasswordHashes(user.id, PASSWORD_POLICY.historySize);
+    for (const h of [user.password_hash, ...history]) {
+      if (await this.passwords.verify(h, next)) {
+        throw new BadRequestException(
+          `Password was used recently — choose a different one (last ${PASSWORD_POLICY.historySize} are blocked)`,
+        );
+      }
+    }
+    const newHash = await this.passwords.hash(next);
+    await this.store.recordPasswordHistory(user.id, user.company_id, user.password_hash);
+    await this.store.updatePassword(user.id, newHash);
+    await this.audit.record({
+      userId: principal.id,
+      companyId: principal.companyId,
+      objectId: OBJECT_USERS,
+      operationId: OP_EDIT,
+      entityKey: principal.id,
+      description: `Password changed by ${principal.username}`,
+    });
+  }
+
+  // ---- TOTP 2FA ---------------------------------------------------------------
+
+  async setup2fa(principal: AuthPrincipal) {
+    const secret = generateTotpSecret();
+    await this.store.setTotpSecret(principal.id, secret, false);
+    return { secret, otpauthUrl: otpauthUrl(secret, principal.username) };
+  }
+
+  async enable2fa(principal: AuthPrincipal, code: string) {
+    const user = await this.store.findUserById(principal.id);
+    if (!user?.totp_secret) throw new BadRequestException('Run 2FA setup first');
+    if (!verifyTotp(user.totp_secret, code)) {
+      throw new UnauthorizedException('Invalid authenticator code');
+    }
+    await this.store.setTotpSecret(principal.id, user.totp_secret, true);
+    return { enabled: true };
+  }
+
+  async disable2fa(principal: AuthPrincipal, code: string) {
+    const user = await this.store.findUserById(principal.id);
+    if (!user?.totp_enabled || !user.totp_secret) {
+      throw new BadRequestException('2FA is not enabled');
+    }
+    if (!verifyTotp(user.totp_secret, code)) {
+      throw new UnauthorizedException('Invalid authenticator code');
+    }
+    await this.store.setTotpSecret(principal.id, null, false);
+    return { enabled: false };
+  }
+
+  // ---- sessions -----------------------------------------------------------------
+
+  sessions(userId: number) {
+    return this.store.listSessions(userId);
+  }
+
+  async revokeSession(userId: number, sessionId: string): Promise<void> {
+    const ok = await this.store.revokeSession(sessionId, userId);
+    if (!ok) throw new UnauthorizedException('Session not found');
+  }
+
+  async revokeAllSessions(userId: number): Promise<number> {
+    return this.store.revokeAllSessions(userId);
   }
 
   async refresh(refreshToken: string, req?: Request): Promise<AuthResult> {

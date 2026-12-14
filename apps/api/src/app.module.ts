@@ -40,6 +40,7 @@ import { PayrollModule } from './payroll/payroll.module';
 import { ReportsModule } from './reports/reports.module';
 import { WhatsAppModule } from './whatsapp/whatsapp.module';
 import { AssistantModule } from './assistant/assistant.module';
+import { RbacModule } from './rbac/rbac.module';
 
 @Module({
   imports: [
@@ -77,6 +78,7 @@ import { AssistantModule } from './assistant/assistant.module';
     PayrollModule,
     WhatsAppModule,
     AssistantModule,
+    RbacModule,
     ReportsModule,
   ],
   controllers: [AppController, HealthController],

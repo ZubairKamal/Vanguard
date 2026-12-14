@@ -4,6 +4,7 @@ export interface LoginInput {
   username: string;
   password: string;
   companyId: number;
+  totpCode?: string;
 }
 
 export interface LoginResponse {
@@ -14,22 +15,127 @@ export interface UserListItem {
   id: number;
   username: string | null;
   name: string | null;
+  email: string | null;
+  phone: string | null;
+  avatar: string | null;
   user_type_id: number | null;
   company_id: number;
   department_id: number | null;
   is_logged_in: boolean | null;
   status_id: number | null;
+  account_status: string;
+  force_password_reset: boolean;
+  password_changed_at: string | null;
+  totp_enabled: boolean;
   failed_login_attempts: number;
   locked_until: string | null;
   last_login_at: string | null;
   version: number;
   created_at: string;
   updated_at: string;
+  roles?: UserRole[];
+  overrides?: UserOverride[];
+}
+
+export interface UserRole {
+  id: number;
+  name: string;
+  slug: string;
+  is_system: boolean;
+}
+
+export interface UserOverride {
+  user_id: number;
+  object_id: number;
+  company_id: number;
+  can_view: boolean | null;
+  can_add: boolean | null;
+  can_edit: boolean | null;
+  can_delete: boolean | null;
+  can_export: boolean | null;
+  can_approve: boolean | null;
 }
 
 export interface UserPatch {
   name?: string;
+  email?: string | null;
+  phone?: string | null;
+  avatar?: string | null;
   status_id?: number;
+}
+
+export interface Role {
+  id: number;
+  company_id: number;
+  name: string;
+  slug: string;
+  description: string | null;
+  is_system: boolean;
+  status_id: number | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+  assigned_users?: number;
+  permission_objects?: number;
+  permissions?: RoleGrant[];
+}
+
+export interface RoleGrant {
+  object_id: number;
+  can_view: boolean;
+  can_add: boolean;
+  can_edit: boolean;
+  can_delete: boolean;
+  can_export: boolean;
+  can_approve: boolean;
+}
+
+export interface MatrixObject {
+  id: number;
+  name: string | null;
+  url: string | null;
+  icon: string | null;
+  module_id: number | null;
+  module_name: string | null;
+  module_sort: number | null;
+  parent_id: number | null;
+  sort_order: number | null;
+}
+
+export interface MatrixResponse {
+  objects: MatrixObject[];
+  roles: Role[];
+}
+
+export interface AuditLogEntry {
+  id: number;
+  user_id: number | null;
+  username: string | null;
+  user_name: string | null;
+  object_id: number | null;
+  object_name: string | null;
+  operation_id: number | null;
+  operation_name: string | null;
+  entity_key: number | null;
+  description: string | null;
+  occurred_at: string | null;
+  created_at: string;
+}
+
+export interface AuditLogPage {
+  items: AuditLogEntry[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface UserSession {
+  id: string;
+  ip: string | null;
+  user_agent: string | null;
+  family_id: string;
+  created_at: string;
+  expires_at: string;
 }
 
 // ---- master data (accounts / customers / vendors) ----

@@ -15,6 +15,8 @@ function fakeStore(overrides: Partial<PrivilegeStore> = {}): PrivilegeStore {
   return {
     findModuleId: vi.fn(async () => 7),
     grantedCodes: vi.fn(async () => new Set(['VIEW', 'EDIT'])),
+    effectiveObjectCodes: vi.fn(async () => new Map()),
+    menuSummary: vi.fn(async () => ({ objects: [], modules: [] })),
     ...overrides,
   };
 }

@@ -37,6 +37,7 @@ export class TokenService {
       name: user.name,
       companyId: user.company_id,
       userTypeId: user.user_type_id,
+      totpEnabled: user.totp_enabled,
     };
   }
 
